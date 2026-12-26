@@ -1,2 +1,19 @@
+# Local documentation (not tracked in git)
 Docs/
 docs/
+
+# Go binaries and test artifacts
+/alafgadget
+/alafgadget.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+
+# OS files
+.DS_Store
+Thumbs.db
