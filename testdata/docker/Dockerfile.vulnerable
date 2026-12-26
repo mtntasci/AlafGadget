@@ -1,0 +1,9 @@
+FROM golang:latest AS builder
+WORKDIR /src
+COPY . .
+
+FROM alpine
+ENV API_SECRET=SuperDockerSecret99
+EXPOSE 22
+USER root
+CMD ["./app"]

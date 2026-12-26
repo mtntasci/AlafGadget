@@ -1,0 +1,9 @@
+services:
+  worker:
+    image: alpine:3.20
+    privileged: true
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    cap_add:
+      - SYS_ADMIN
