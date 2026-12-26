@@ -1,0 +1,4 @@
+server:
+  debug: true
+  cors_origins: ["*"]
+  dsn: "postgres://postgres:postgres@db.internal:5432/app?sslmode=disable"

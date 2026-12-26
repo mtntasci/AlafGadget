@@ -1,0 +1,5 @@
+{
+  "debug": true,
+  "allowed_origins": ["*"],
+  "default_auth": "admin:admin"
+}
