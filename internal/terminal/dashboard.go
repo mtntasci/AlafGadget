@@ -28,8 +28,8 @@ func RenderDashboard(theme TUITheme, version string, width int, sys system.Snaps
 
 	var sections []string
 
-	// 1. Opening TrueColor gradient banner.
-	sections = append(sections, ui.RenderBanner(theme.Base, version))
+	// 1. Opening TrueColor gradient banner with a clean top margin.
+	sections = append(sections, "\n"+ui.RenderBanner(theme.Base, version))
 
 	// 2. Responsive SYSTEM and PROJECT cards (side-by-side on wide terminals, stacked on narrow).
 	sideBySide := width >= 96

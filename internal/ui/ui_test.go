@@ -15,8 +15,8 @@ func TestBannerNoColorEmitsZeroANSI(t *testing.T) {
 	if strings.Contains(banner, "\x1b[") {
 		t.Fatalf("expected no ANSI escape sequences when ColorEnabled=false, got %q", banner)
 	}
-	if !strings.Contains(banner, "v0.1.0") {
-		t.Errorf("expected version in banner, got %q", banner)
+	if !strings.Contains(banner, "▄▀█") {
+		t.Errorf("expected ALAFGADGET block logo in banner, got %q", banner)
 	}
 }
 
@@ -28,8 +28,8 @@ func TestBannerWithColorEmitsTrueColorANSI(t *testing.T) {
 	if !strings.Contains(banner, "\x1b[") {
 		t.Fatalf("expected ANSI escape sequences when ColorEnabled=true")
 	}
-	if !strings.Contains(banner, "v0.1.0") {
-		t.Errorf("expected version in colored banner")
+	if !strings.Contains(banner, "▄") {
+		t.Errorf("expected ALAFGADGET block logo in colored banner")
 	}
 }
 

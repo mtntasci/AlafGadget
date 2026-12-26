@@ -47,10 +47,13 @@ func TestScanCommandOfflineIncludesFindingsSystemAndPerformance(t *testing.T) {
 		t.Fatalf("scan command failed offline: %v", err)
 	}
 
-	for _, want := range []string{"AG-SQL-001", "BLOCKED (Exit 1)", "System Snapshot", "Scan Performance"} {
+	for _, want := range []string{"AG-SQL-001", "BLOCKED (Exit 1)", "Scan Performance"} {
 		if !strings.Contains(out.Body, want) {
 			t.Errorf("scan output missing %q:\n%s", want, out.Body)
 		}
+	}
+	if strings.Contains(out.Body, "System Snapshot") {
+		t.Errorf("scan output should not include System Snapshot panel")
 	}
 	if strings.Contains(out.Body, "Recent Critical Advisories") {
 		t.Errorf("offline scan should silently skip advisories panel")

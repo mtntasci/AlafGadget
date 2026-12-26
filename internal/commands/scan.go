@@ -21,7 +21,6 @@ import (
 	"github.com/mtntasci/AlafGadget/internal/project"
 	"github.com/mtntasci/AlafGadget/internal/report"
 	"github.com/mtntasci/AlafGadget/internal/scanner"
-	"github.com/mtntasci/AlafGadget/internal/system"
 	"github.com/mtntasci/AlafGadget/internal/ui"
 )
 
@@ -102,13 +101,6 @@ func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBl
 	}
 	advRes := advClient.FetchRecent(ctx, proj.TechStacks, 5)
 
-	// Collect system snapshot at scan completion.
-	collectSys := env.CollectSystem
-	if collectSys == nil {
-		collectSys = system.Collect
-	}
-	sysSnap := collectSys(ctx, target)
-
 	theme := ui.NewTheme(io.Discard, env.ColorEnabled)
 	boxWidth := 74
 	if env.Width > 24 && env.Width < 78 {
@@ -147,19 +139,7 @@ func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBl
 		sections = append(sections, ctxBox.Render(strings.Join(advLines, "\n")))
 	}
 
-	// Panel 3: System Snapshot.
-	sysLines := []string{theme.Accent.Render("System Snapshot")}
-	sysParts := []string{"OS: " + sysSnap.OSDisplay}
-	if sysSnap.CPUAvailable {
-		sysParts = append(sysParts, fmt.Sprintf("CPU: %.1f%%", sysSnap.CPUPercent))
-	}
-	if sysSnap.MemAvailable {
-		sysParts = append(sysParts, fmt.Sprintf("RAM: %.1f / %.1f GB", sysSnap.MemUsedGB, sysSnap.MemTotalGB))
-	}
-	sysLines = append(sysLines, strings.Join(sysParts, "  ·  "))
-	sections = append(sections, ctxBox.Render(strings.Join(sysLines, "\n")))
-
-	// Panel 4: Scan Performance.
+	// Panel 3: Scan Performance.
 	var memStats runtime.MemStats
 	runtime.ReadMemStats(&memStats)
 	memMB := float64(memStats.Alloc) / (1024.0 * 1024.0)

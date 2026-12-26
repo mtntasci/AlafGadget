@@ -18,19 +18,17 @@ const (
 	gradEndR, gradEndG, gradEndB       = 0x8B, 0x5C, 0xF6
 )
 
-// RenderBanner renders the ALAFGADGET block logo with an optional TrueColor horizontal gradient
-// and version tagline. When theme.ColorEnabled is false, zero ANSI codes are emitted.
-func RenderBanner(theme Theme, version string) string {
-	tagline := fmt.Sprintf("   v%s · local deterministic code inspector", version)
+// RenderBanner renders the ALAFGADGET block logo with an optional TrueColor horizontal gradient.
+// When theme.ColorEnabled is false, zero ANSI codes are emitted.
+func RenderBanner(theme Theme, _ string) string {
 	if !theme.ColorEnabled {
-		return bannerLines[0] + "\n" + bannerLines[1] + tagline
+		return bannerLines[0] + "\n" + bannerLines[1]
 	}
 
 	rendered := make([]string, len(bannerLines))
 	for i, line := range bannerLines {
 		rendered[i] = renderGradientLine(theme.Renderer, line)
 	}
-	rendered[1] += theme.Muted.Render(tagline)
 	return strings.Join(rendered, "\n")
 }
 
