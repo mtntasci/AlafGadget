@@ -62,7 +62,7 @@ func TestParseSeverity(t *testing.T) {
 	}
 }
 
-func TestCompareAndSortFindingsDeterminism(t *testing.T) {
+func TestCompareAndSortFindingsConsistentOrder(t *testing.T) {
 	expected := []Finding{
 		{Severity: SeverityCritical, File: "a.go", Line: 1, Column: 1, RuleID: "AG-SEC-001"},
 		{Severity: SeverityHigh, File: "a.go", Line: 10, Column: 2, RuleID: "AG-SEC-002"},

@@ -15,7 +15,7 @@ type FileEntry struct {
 type Project struct {
 	RootPath   string               // Resolved absolute path to the project root.
 	Name       string               // Project display name derived from the root directory.
-	TechStacks []string             // Detected technology stacks sorted deterministically.
+	TechStacks []string             // Detected technology stacks in consistent alphabetical order.
 	Files      []FileEntry          // Discovered files sorted alphabetically by RelPath.
 	FileIndex  map[string]FileEntry // Fast lookup map keyed by RelPath.
 }

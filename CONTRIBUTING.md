@@ -5,7 +5,7 @@ Thank you for contributing to **AlafGadget**! This guide covers local setup, cod
 ## Core Design Principles
 
 1. **100% Local & Offline:** Never introduce network calls, telemetry, or external API lookups.
-2. **Deterministic Output:** Identical input must always produce identical findings in identical order.
+2. **Consistent & Reproducible Output:** Identical input must always produce identical findings in the same order.
 3. **Read-Only Execution:** Checks must never modify, create, or delete files in the target project.
 4. **No Inline Ignore Comments:** AlafGadget intentionally avoids inline suppression comments.
 5. **Secret Redaction by Design:** Always pass sensitive evidence through `internal/checks/redact.go` helpers before returning findings.
@@ -55,7 +55,7 @@ type Check interface {
 3. **Register the check** in `defaultRegistry()` inside `internal/app/app.go`.
 4. **Write TDD fixtures and unit tests:**
    - Place isolated fixtures under `testdata/<name>/`.
-   - Cover **Positive** (vulnerable), **Negative** (safe), **Edge Case**, **Redaction** (no raw secret in evidence), **Determinism**, and **Error Handling** (`UNKNOWN` on broken/unreadable files).
+   - Cover **Positive** (vulnerable), **Negative** (safe), **Edge Case**, **Redaction** (no raw secret in evidence), **Consistent Ordering**, and **Error Handling** (`UNKNOWN` on broken/unreadable files).
    - Avoid committing raw provider token literals that trigger secret scanners; construct synthetic token strings dynamically in Go tests.
 5. **Update documentation:** Add the new rule IDs (`AG-<CAT>-NNN`), severities, and descriptions to `README.md`.
 

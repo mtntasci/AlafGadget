@@ -1,4 +1,4 @@
-// Package engine orchestrates deterministic execution of registered checks.
+// Package engine orchestrates rule-based execution of registered checks.
 package engine
 
 import (

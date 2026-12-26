@@ -51,7 +51,7 @@ type Command interface {
 	Run(ctx context.Context, args []string, env Env) (OutputBlock, error)
 }
 
-// Registry stores registered interactive commands in deterministic order.
+// Registry stores registered interactive commands in registration order.
 type Registry struct {
 	order []string
 	byKey map[string]Command

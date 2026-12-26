@@ -42,7 +42,7 @@ func Scan(rootPath string, opts Options) (Result, error) {
 	return New(opts).Scan(rootPath)
 }
 
-// Scan traverses rootPath in read-only mode, returning a deterministically ordered Project
+// Scan traverses rootPath in read-only mode, returning a consistently ordered Project
 // and any non-fatal ScanErrors encountered along the way.
 // Fatal errors (such as an invalid or non-directory rootPath) return a non-nil error.
 func (s *Scanner) Scan(rootPath string) (Result, error) {

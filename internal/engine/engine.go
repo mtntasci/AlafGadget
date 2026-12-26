@@ -15,7 +15,7 @@ type RunResult struct {
 	Errors       []model.ScanError
 }
 
-// Engine executes registered checks sequentially with panic recovery and deterministic sorting.
+// Engine executes registered checks sequentially with panic recovery and consistent result ordering.
 type Engine struct {
 	registry *Registry
 }
@@ -28,7 +28,7 @@ func New(registry *Registry) *Engine {
 	return &Engine{registry: registry}
 }
 
-// Run executes all registered checks against proj and returns deterministically ordered results.
+// Run executes all registered checks against proj and returns consistently ordered results.
 func (e *Engine) Run(ctx context.Context, proj model.Project) RunResult {
 	registered := e.registry.All()
 	out := RunResult{

@@ -130,7 +130,7 @@ func runScan(cfg cli.Config, stdout, stderr io.Writer) int {
 
 	colorEnabled := cfg.Format == cli.FormatText && ui.ShouldUseColor(stdout, cfg.NoColor)
 	spinnerEnabled := colorEnabled && ui.IsTTY(stdout)
-	spinner := ui.NewSpinner(stdout, "Inspecting project with 6 deterministic checks...", spinnerEnabled)
+	spinner := ui.NewSpinner(stdout, "Inspecting project with 6 rule-based checks...", spinnerEnabled)
 	spinner.Start()
 	defer spinner.Stop()
 

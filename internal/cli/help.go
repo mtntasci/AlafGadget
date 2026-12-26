@@ -12,7 +12,7 @@ func VersionText() string {
 
 // UsageText returns the formatted CLI help message.
 func UsageText() string {
-	return fmt.Sprintf(`alafgadget v%s — local deterministic security & configuration inspector
+	return fmt.Sprintf(`alafgadget v%s — local rule-based security & configuration inspector
 
 Usage:
   alafgadget scan [path] [flags]

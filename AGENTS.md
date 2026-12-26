@@ -41,7 +41,7 @@ When invoked with `--format json`, AlafGadget outputs pure JSON (no banners, spi
   - `critical`, `high`, `medium`, `low`, `info`
   - `total_findings`, `filtered_out`, `error_count`
 - `checks`: Per-check status array (`id`, `status`)
-- `findings`: Deterministically sorted array (`check_id`, `rule_id`, `severity`, `file`, `line`, `column`, `title`, `description`, `evidence`)
+- `findings`: Consistently sorted array (`check_id`, `rule_id`, `severity`, `file`, `line`, `column`, `title`, `description`, `evidence`)
 - `errors`: Non-fatal file/parse errors (`check_id`, `file`, `phase`, `message`)
 
 ## Non-Negotiable Agent Rules

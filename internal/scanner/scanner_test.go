@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestScanBasicDeterministicOrderAndExcludes(t *testing.T) {
+func TestScanBasicConsistentOrderAndExcludes(t *testing.T) {
 	root := t.TempDir()
 
 	mustWrite := func(rel string, data []byte) {

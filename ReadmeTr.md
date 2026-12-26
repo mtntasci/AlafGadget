@@ -3,11 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-7B61FF.svg?style=flat-square)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go)](https://go.dev/)
 [![Mod: %100 Yerel](https://img.shields.io/badge/Mod-%25100_Yerel-00E5FF.svg?style=flat-square)](https://gadget.alafforge.com)
-[![Web Sitesi](https://img.shields.io/badge/Web-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com)
+[![Web Sitesi](https://img.shields.io/badge/Web-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com) [🇬🇧](README.md) | [🇹🇷](ReadmeTr.md)
 
-[🇬🇧 Click here for English documentation (README.md)](README.md)
-
-> 🤖 **Bu proje, gururla ve onurla yapay zekâ kullanılarak geliştirilmiştir.** *(Evet, bu doküman da!)*
+> 🤖 **Bu proje, yapay zekâ kullanılarak geliştirilmiştir.** *(Evet, bu doküman da!)*
 >
 > 🎵 *Usta sanatçımız Orhan Gencebay'ın meşhur eserinde söylediği gibi: **"Hatasız kul olmaz, hatamla sev beni."** Ne insan ne de yapay zekâ hatasız kod yazabilir. AlafGadget tam da bu nedenle var.*
 

@@ -152,7 +152,7 @@ func analyzeDockerfile(entry model.FileEntry) ([]model.Finding, *model.ScanError
 					Line:        lineNum,
 					Column:      1,
 					Title:       "Unpinned or :latest base image in Dockerfile",
-					Description: "Using :latest or omitting an explicit version tag/digest makes container builds non-deterministic.",
+					Description: "Using :latest or omitting an explicit version tag/digest makes container builds unpredictable and hard to reproduce.",
 					Evidence:    checks.TruncateEvidence(trimmed),
 				})
 			}

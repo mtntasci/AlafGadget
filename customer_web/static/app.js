@@ -6,7 +6,7 @@
   var translations = {
     en: {
       "hero.badge": "v0.1.0 · Single Go Binary · Works Offline",
-      "hero.title": "Find Security Risks in Your Projects Before They Become Problems",
+      "hero.title": "Find Security Risks in Your Projects Before They Become Problems.",
       "hero.subtitle": "AlafGadget checks your projects for security risks before you commit or deploy. It runs entirely on your computer, without connecting to a server or AI service. Your source code never leaves your machine.",
       "hero.copy": "Copy",
       "hero.copied": "Copied!",

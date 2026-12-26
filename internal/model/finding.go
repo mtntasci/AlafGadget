@@ -91,13 +91,13 @@ type ScanError struct {
 	Message string `json:"message"`
 }
 
-// CompareFindings provides a deterministic ordering for findings:
+// CompareFindings provides a consistent, reproducible ordering for findings:
 // 1. SeverityRank descending (critical -> info)
 // 2. File ascending
 // 3. Line ascending
 // 4. Column ascending
 // 5. RuleID ascending
-// Secondary tie-breakers (CheckID, Title, Evidence) ensure total determinism.
+// Secondary tie-breakers (CheckID, Title, Evidence) ensure consistent ordering.
 func CompareFindings(a, b Finding) int {
 	if c := cmp.Compare(SeverityRank(b.Severity), SeverityRank(a.Severity)); c != 0 {
 		return c

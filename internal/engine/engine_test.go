@@ -146,13 +146,13 @@ func TestEnginePassFailUnknownAndPanicRecovery(t *testing.T) {
 		t.Errorf("unexpected panic error[1]: %+v", res.Errors[1])
 	}
 
-	// Verify deterministic sorting of merged findings: Critical -> High -> Low.
+	// Verify consistent sorting of merged findings: Critical -> High -> Low.
 	if len(res.Findings) != 3 {
 		t.Fatalf("expected 3 findings, got %d", len(res.Findings))
 	}
 	if res.Findings[0].Severity != model.SeverityCritical ||
 		res.Findings[1].Severity != model.SeverityHigh ||
 		res.Findings[2].Severity != model.SeverityLow {
-		t.Errorf("findings not sorted deterministically: %+v", res.Findings)
+		t.Errorf("findings not sorted consistently: %+v", res.Findings)
 	}
 }

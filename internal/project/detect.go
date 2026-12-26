@@ -9,7 +9,7 @@ import (
 	"github.com/mtntasci/AlafGadget/internal/model"
 )
 
-// DetectStacks inspects the discovered files and returns a deterministically sorted,
+// DetectStacks inspects the discovered files and returns a consistently sorted,
 // deduplicated list of detected technology stacks.
 func DetectStacks(files []model.FileEntry) []string {
 	found := make(map[string]struct{})
