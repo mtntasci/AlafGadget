@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/mtntasci/AlafGadget/internal/model"
 	"github.com/mtntasci/AlafGadget/internal/report"
+	"github.com/mtntasci/AlafGadget/internal/terminal"
 )
 
 func TestAppEndToEndExitCodesAndFormats(t *testing.T) {
@@ -67,6 +69,55 @@ func TestAppEndToEndExitCodesAndFormats(t *testing.T) {
 	stderr.Reset()
 	if code := RunWithIO([]string{"version"}, &stdout, &stderr); code != ExitOK || !strings.Contains(stdout.String(), "alafgadget v") {
 		t.Errorf("version command failed: code=%d stdout=%q", code, stdout.String())
+	}
+}
+
+func TestAppDualModeRouting(t *testing.T) {
+	// 1. No args + TTY -> launches standalone TUI app.
+	var stdout, stderr bytes.Buffer
+	tuiLaunched := false
+	code := runWithConfig(nil, ioConfig{
+		stdout: &stdout,
+		stderr: &stderr,
+		isTTY:  func(_ io.Reader, _ io.Writer) bool { return true },
+		runTUIApp: func(cfg terminal.AppConfig) error {
+			tuiLaunched = true
+			return nil
+		},
+	})
+	if code != ExitOK || !tuiLaunched {
+		t.Fatalf("expected TUI launch with ExitOK, got code=%d launched=%v", code, tuiLaunched)
+	}
+
+	// 2. No args + non-TTY -> prints usage cleanly without launching TUI.
+	stdout.Reset()
+	stderr.Reset()
+	tuiLaunched = false
+	code = runWithConfig(nil, ioConfig{
+		stdout: &stdout,
+		stderr: &stderr,
+		isTTY:  func(_ io.Reader, _ io.Writer) bool { return false },
+		runTUIApp: func(cfg terminal.AppConfig) error {
+			tuiLaunched = true
+			return nil
+		},
+	})
+	if code != ExitOK || tuiLaunched {
+		t.Fatalf("non-TTY no-args should not launch TUI: code=%d launched=%v", code, tuiLaunched)
+	}
+	if !strings.Contains(stdout.String(), "alafgadget scan") {
+		t.Errorf("expected usage output on non-TTY no-args, got %q", stdout.String())
+	}
+
+	// 3. Unknown command -> prints usage to stderr and returns Exit 2.
+	stdout.Reset()
+	stderr.Reset()
+	code = RunWithIO([]string{"unknown"}, &stdout, &stderr)
+	if code != ExitError {
+		t.Errorf("unknown command exit code = %d, want 2", code)
+	}
+	if !strings.Contains(stderr.String(), "alafgadget scan") {
+		t.Errorf("expected usage text in stderr for unknown command, got %q", stderr.String())
 	}
 }
 
