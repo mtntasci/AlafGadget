@@ -75,7 +75,28 @@ AlafGadget compiles to a single standalone binary across major platforms:
 
 ## 🛠️ Usage
 
+AlafGadget supports **two execution modes**:
+
+1. **Standalone Interactive Terminal App (`alafgadget`):** Run without arguments in an interactive terminal to launch the full-screen Bubble Tea TUI app with live `SYSTEM` & `PROJECT` cards, `gadget >` command prompt (history + `Tab` autocomplete), scrollable viewport, and interactive commands.
+2. **Headless CLI / AI Agent Mode (`alafgadget scan ...`):** Pass arguments for direct non-interactive execution with strict `0 / 1 / 2` exit codes and pure `--format json` output.
+
+### Interactive App Commands (`alafgadget`)
+
+| Command | Description |
+| :--- | :--- |
+| `scan [path]` | Run all 6 security checks + optional 10-day advisories + system snapshot + scan performance |
+| `info` | Display live cross-platform host telemetry (OS, CPU, RAM, Disk, Temp) |
+| `advisories` | Show recent critical/high public advisories (last 10 days, silent offline fallback) |
+| `help` | Show command reference and keyboard shortcuts (`↑/↓`, `Tab`, `PgUp/PgDn`, `Ctrl+L`, `Ctrl+C`) |
+| `clear` | Clear output history and restore the welcome dashboard |
+| `exit` | Cleanly exit the terminal application |
+
+### Direct CLI Commands
+
 ```bash
+# Launch standalone interactive terminal app
+alafgadget
+
 # Scan the current project directory
 alafgadget scan .
 

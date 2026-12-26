@@ -75,7 +75,28 @@ AlafGadget ana işletim sistemleri için tek bir bağımsız çalıştırılabil
 
 ## 🛠️ Kullanım
 
+AlafGadget **iki çalışma modunu** destekler:
+
+1. **Bağımsız İnteraktif Terminal Uygulaması (`alafgadget`):** Etkileşimli bir terminalde parametresiz çalıştırıldığında canlı `SYSTEM` & `PROJECT` kartları, geçmiş + `Tab` tamamlamalı `gadget >` komut çubuğu ve kaydırılabilir ekranıyla tam ekran Bubble Tea TUI uygulamasını açar.
+2. **Headless CLI / AI Ajan Modu (`alafgadget scan ...`):** Argüman verildiğinde doğrudan tarama motorunu çalıştırır; saf `--format json` çıktısı ve `0 / 1 / 2` çıkış kodları üretir.
+
+### İnteraktif Uygulama Komutları (`alafgadget`)
+
+| Komut | Açıklama |
+| :--- | :--- |
+| `scan [yol]` | 6 güvenlik kontrolü + son 10 gün duyuruları + sistem özeti + performans raporu |
+| `info` | Canlı sistem telemetrisi (OS, CPU, RAM, Disk, Sıcaklık) |
+| `advisories` | Son 10 günün kritik/yüksek genel güvenlik duyuruları (çevrimdışında sessiz) |
+| `help` | Komut rehberi ve klavye kısayolları (`↑/↓`, `Tab`, `PgUp/PgDn`, `Ctrl+L`, `Ctrl+C`) |
+| `clear` | Çıktı geçmişini temizleyip ana dashboard'a döner |
+| `exit` | Terminal uygulamasından temizce çıkar |
+
+### Doğrudan CLI Komutları
+
 ```bash
+# Bağımsız interaktif terminal uygulamasını başlat
+alafgadget
+
 # Mevcut proje dizinini tara
 alafgadget scan .
 
