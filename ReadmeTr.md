@@ -3,7 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-7B61FF.svg?style=flat-square)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go)](https://go.dev/)
 [![Mod: %100 Yerel](https://img.shields.io/badge/Mod-%25100_Yerel-00E5FF.svg?style=flat-square)](https://gadget.alafforge.com)
-[![Web Sitesi](https://img.shields.io/badge/Web-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com) [🇬🇧](README.md) | [🇹🇷](ReadmeTr.md)
+[![Web Sitesi](https://img.shields.io/badge/Web-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com)
+[![EN](https://flagcdn.com/24x18/gb.png)](README.md)
+[![TR](https://flagcdn.com/24x18/tr.png)](ReadmeTr.md)
 
 > 🤖 **Bu proje, yapay zekâ kullanılarak geliştirilmiştir.** *(Evet, bu doküman da!)*
 >

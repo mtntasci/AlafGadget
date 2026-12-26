@@ -3,7 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-7B61FF.svg?style=flat-square)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go)](https://go.dev/)
 [![Mode: 100% Local](https://img.shields.io/badge/Mode-100%25_Local-00E5FF.svg?style=flat-square)](https://gadget.alafforge.com)
-[![Website](https://img.shields.io/badge/Website-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com) [🇬🇧](README.md) | [🇹🇷](ReadmeTr.md)
+[![Website](https://img.shields.io/badge/Website-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com)
+[![EN](https://flagcdn.com/24x18/gb.png)](README.md)
+[![TR](https://flagcdn.com/24x18/tr.png)](ReadmeTr.md)
 
 > 🤖 **This project was developed using Artificial Intelligence.** *(Yes, this document too!)*
 >
