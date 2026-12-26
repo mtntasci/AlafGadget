@@ -1,0 +1,8 @@
+{
+  "name": "vulnerable-web",
+  "dependencies": {
+    "lodash": "latest",
+    "express": "*",
+    "custom-lib": "http://example.com/lib.tgz"
+  }
+}
