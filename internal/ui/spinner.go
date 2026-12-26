@@ -3,8 +3,10 @@ package ui
 import (
 	"fmt"
 	"io"
+	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 )
 
 var spinnerFrames = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
@@ -49,13 +51,15 @@ func (s *Spinner) Start() {
 		ticker := time.NewTicker(80 * time.Millisecond)
 		defer ticker.Stop()
 
+		clearLine := "\r" + strings.Repeat(" ", utf8.RuneCountInString(s.message)+4) + "\r"
 		idx := 0
 		fmt.Fprintf(s.w, "\r%s %s", spinnerFrames[idx], s.message)
 		for {
 			select {
 			case <-s.stopCh:
-				// Clear the spinner line before the final report is printed.
-				fmt.Fprint(s.w, "\r\033[K")
+				// Overwrite the spinner line with spaces and return to column 0
+				// so legacy Windows consoles never print literal ANSI escape sequences.
+				fmt.Fprint(s.w, clearLine)
 				return
 			case <-ticker.C:
 				idx = (idx + 1) % len(spinnerFrames)

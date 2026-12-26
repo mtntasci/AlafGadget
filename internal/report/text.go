@@ -15,6 +15,7 @@ func WriteText(w io.Writer, rep Report, theme ui.Theme, exitCode int) error {
 	var b strings.Builder
 
 	// 1. Opening logo banner.
+	b.WriteString("\n")
 	b.WriteString(ui.RenderBanner(theme, rep.Version))
 	b.WriteString("\n\n")
 
@@ -25,19 +26,23 @@ func WriteText(w io.Writer, rep Report, theme ui.Theme, exitCode int) error {
 	}
 	stacks := formatStacks(rep.TechStacks)
 
+	label := func(name string, width int) string {
+		return theme.Muted.Render(fmt.Sprintf("%-*s", width, name))
+	}
+
 	var ctxLines []string
 	ctxLines = append(ctxLines, theme.Accent.Render("Scan Context"))
-	ctxLines = append(ctxLines, fmt.Sprintf("%-10s %s", theme.Muted.Render("Target"), target))
-	ctxLines = append(ctxLines, fmt.Sprintf("%-10s %s", theme.Muted.Render("Stacks"), stacks))
-	ctxLines = append(ctxLines, fmt.Sprintf("%-10s %d files  ·  %d checks executed  ·  %dms",
-		theme.Muted.Render("Scanned"),
+	ctxLines = append(ctxLines, fmt.Sprintf("%s %s", label("Target", 10), target))
+	ctxLines = append(ctxLines, fmt.Sprintf("%s %s", label("Stacks", 10), stacks))
+	ctxLines = append(ctxLines, fmt.Sprintf("%s %d files  ·  %d checks executed  ·  %dms",
+		label("Scanned", 10),
 		rep.Summary.FilesScanned,
 		rep.Summary.ChecksExecuted,
 		rep.DurationMS,
 	))
 	if rep.MinSeverity != model.SeverityInfo || rep.Summary.FilteredOut > 0 {
-		ctxLines = append(ctxLines, fmt.Sprintf("%-10s >= %s (%d filtered out)",
-			theme.Muted.Render("Filter"),
+		ctxLines = append(ctxLines, fmt.Sprintf("%s >= %s (%d filtered out)",
+			label("Filter", 10),
 			strings.ToUpper(string(rep.MinSeverity)),
 			rep.Summary.FilteredOut,
 		))
@@ -72,21 +77,21 @@ func WriteText(w io.Writer, rep Report, theme ui.Theme, exitCode int) error {
 				theme.Bold.Render(f.RuleID),
 				f.Title,
 			))
-			b.WriteString(fmt.Sprintf("  %s %-9s %s:%d:%d\n",
+			b.WriteString(fmt.Sprintf("  %s %s %s:%d:%d\n",
 				theme.TreeBranch.Render("├─"),
-				theme.Muted.Render("File"),
+				label("File", 9),
 				f.File, f.Line, f.Column,
 			))
 			if f.Evidence != "" {
-				b.WriteString(fmt.Sprintf("  %s %-9s %s\n",
+				b.WriteString(fmt.Sprintf("  %s %s %s\n",
 					theme.TreeBranch.Render("├─"),
-					theme.Muted.Render("Evidence"),
+					label("Evidence", 9),
 					f.Evidence,
 				))
 			}
-			b.WriteString(fmt.Sprintf("  %s %-9s %s\n\n",
+			b.WriteString(fmt.Sprintf("  %s %s %s\n\n",
 				theme.TreeBranch.Render("╰─"),
-				theme.Muted.Render("Detail"),
+				label("Detail", 9),
 				f.Description,
 			))
 		}

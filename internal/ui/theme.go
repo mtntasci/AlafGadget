@@ -99,19 +99,23 @@ func NewTheme(w io.Writer, colorEnabled bool) Theme {
 		ContextBox: style().
 			Border(lipgloss.RoundedBorder()).
 			BorderForeground(lipgloss.Color("#00E5FF")).
-			Padding(0, 2),
+			Padding(0, 2).
+			Width(74),
 		PassBox: style().
 			Border(lipgloss.RoundedBorder()).
 			BorderForeground(lipgloss.Color("#22C55E")).
-			Padding(0, 2),
+			Padding(0, 2).
+			Width(74),
 		BlockBox: style().
 			Border(lipgloss.RoundedBorder()).
 			BorderForeground(lipgloss.Color("#EF4444")).
-			Padding(0, 2),
+			Padding(0, 2).
+			Width(74),
 		WarnBox: style().
 			Border(lipgloss.RoundedBorder()).
 			BorderForeground(lipgloss.Color("#EAB308")).
-			Padding(0, 2),
+			Padding(0, 2).
+			Width(74),
 	}
 
 	return t

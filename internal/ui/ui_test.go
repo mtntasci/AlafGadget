@@ -66,7 +66,7 @@ func TestSpinnerDisabledAndEnabledLifecycle(t *testing.T) {
 	sEnabled.Stop()
 
 	out := enabledBuf.String()
-	if !strings.Contains(out, "Scanning...") || !strings.HasSuffix(out, "\r\033[K") {
-		t.Errorf("expected spinner frame and line clear suffix, got %q", out)
+	if !strings.Contains(out, "Scanning...") || !strings.HasSuffix(out, "\r") || strings.Contains(out, "\x1b[K") {
+		t.Errorf("expected spinner frame and clean space-overwrite suffix, got %q", out)
 	}
 }
