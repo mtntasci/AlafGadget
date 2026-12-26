@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlafGadget — Local Deterministic Security Gate for Codebases &amp; AI Agents</title>
+  <meta name="description" content="Local, deterministic security and configuration inspector for modern codebases and AI coding agents. Zero telemetry, read-only, single Go binary.">
+  <meta name="theme-color" content="#090B10">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="/" class="wordmark" aria-label="AlafGadget Home">AlafGadget</a>
+        <a href="https://alafforge.com" target="_blank" rel="noopener noreferrer" class="forge-pill">
+          <span data-i18n="brand.by">by AlafForge</span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+
+        <a href="https://x.com/mtntasci" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="X (Twitter)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+
+        <a href="https://github.com/mtntasci/AlafGadget" target="_blank" rel="noopener noreferrer" class="github-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.297C5.373 0.297 0 5.67 0 12.297c0 5.302 3.438 9.8 8.205 11.387.6.111.82-.261.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.235-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.badge">v0.1.0 · Single Go Binary · Offline First</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="hero.title">
+        Deterministic Security Gate for Modern Code &amp; AI Agents
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        Code that compiles isn't automatically production-safe. AlafGadget inspects repositories locally with strict rules, AST analysis, and zero telemetry before you commit or ship.
+      </p>
+
+      <div class="cta-stack">
+        <div class="install-bar">
+          <span class="install-prompt" aria-hidden="true">$</span>
+          <code id="install-cmd" class="install-cmd">go install github.com/mtntasci/AlafGadget/cmd/alafgadget@latest</code>
+          <button type="button" id="copy-btn" class="copy-btn" aria-label="Copy install command">
+            <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-label" data-i18n="hero.copy">Copy</span>
+          </button>
+        </div>
+
+        <a href="https://github.com/mtntasci/AlafGadget" target="_blank" rel="noopener noreferrer" class="secondary-cta" data-i18n="hero.githubCta">
+          View on GitHub
+        </a>
+      </div>
+
+      <p class="trust-strip" data-i18n="hero.trust">
+        100% Local · Deterministic · Zero Telemetry · MIT License
+      </p>
+    </section>
+
+    <section class="terminal-section container" aria-label="Terminal output preview">
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="terminal-title">alafgadget scan .</div>
+          <div class="terminal-spacer" aria-hidden="true"></div>
+        </div>
+
+        <pre class="terminal-body"><code><span class="t-grad">   ▄▀█ █░░ ▄▀█ █▀▀ █▀▀ ▄▀█ █▀▄ █▀▀ █▀▀ ▀█▀
+   █▀█ █▄▄ █▀█ █▀░ █▄█ █▀█ █▄▀ █▄█ ██▄ ░█░</span>   <span class="t-muted">v0.1.0 · local deterministic security gate</span>
+
+<span class="t-cyan">╭─ Scan Context ───────────────────────────────────────────────────────────╮</span>
+<span class="t-cyan">│</span>  <span class="t-muted">Target</span>     ./payment-service                                            <span class="t-cyan">│</span>
+<span class="t-cyan">│</span>  <span class="t-muted">Stacks</span>     Go · Docker · Docker Compose                                 <span class="t-cyan">│</span>
+<span class="t-cyan">│</span>  <span class="t-muted">Scanned</span>    142 files  ·  6 checks executed  ·  38ms                     <span class="t-cyan">│</span>
+<span class="t-cyan">╰──────────────────────────────────────────────────────────────────────────╯</span>
+
+  <span class="t-crit">CRITICAL</span> 0    <span class="t-muted">│</span>  <span class="t-high">HIGH</span> 2    <span class="t-muted">│</span>  <span class="t-med">MEDIUM</span> 1    <span class="t-muted">│</span>  <span class="t-low">LOW</span> 0    <span class="t-muted">│</span>  <span class="t-unk">UNKNOWN</span> 0
+
+  <span class="t-fail">FAIL</span>  <span class="t-high">HIGH</span>  <span class="t-bold">AG-SEC-002</span> · Potential exposed Stripe live key
+  <span class="t-tree">├─</span> <span class="t-muted">File</span>      internal/config/settings.go:24:12
+  <span class="t-tree">├─</span> <span class="t-muted">Evidence</span>  apiKey := <span class="t-redact">&quot;sk_live_[REDACTED]&quot;</span>
+  <span class="t-tree">╰─</span> <span class="t-muted">Detail</span>    A known provider secret token pattern was detected in source code.
+
+  <span class="t-fail">FAIL</span>  <span class="t-high">HIGH</span>  <span class="t-bold">AG-SQL-001</span> · Dynamic SQL query construction in database call
+  <span class="t-tree">├─</span> <span class="t-muted">File</span>      internal/user/repository.go:48:18
+  <span class="t-tree">├─</span> <span class="t-muted">Evidence</span>  db.Query("SELECT * FROM users WHERE id = " + userID)
+  <span class="t-tree">╰─</span> <span class="t-muted">Detail</span>    Unsanitized dynamic string concatenation detected via Go AST analysis.
+
+<span class="t-red">╭─ Verdict: BLOCKED (Exit 1) ──────────────────────────────────────────────╮</span>
+<span class="t-red">│</span>  <span class="t-bold">2 critical/high findings require attention before commit or deploy.</span>     <span class="t-red">│</span>
+<span class="t-red">╰──────────────────────────────────────────────────────────────────────────╯</span></code></pre>
+      </div>
+    </section>
+
+    <section class="capabilities container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="caps.heading">Six Core Checks. Zero Cloud Dependencies.</h2>
+        <p class="section-desc" data-i18n="caps.subheading">
+          Every check runs locally in panic-isolated stages with redacted evidence and deterministic exit codes.
+        </p>
+      </div>
+
+      <div class="caps-grid">
+        <article class="cap-card">
+          <div class="cap-tag">AG-SEC</div>
+          <h3 class="cap-title" data-i18n="caps.c1.title">Secrets Detection</h3>
+          <p class="cap-text" data-i18n="caps.c1.desc">
+            Catches private keys, provider API tokens, embedded URI passwords, and unignored .env leaks with automatic [REDACTED] masking.
+          </p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-tag">AG-SQL</div>
+          <h3 class="cap-title" data-i18n="caps.c2.title">Hybrid SQL Injection</h3>
+          <p class="cap-text" data-i18n="caps.c2.desc">
+            Combines Go AST parsing for database/sql calls with multi-language regex heuristics for JS, TS, Python, PHP, and Ruby.
+          </p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-tag">AG-DOC</div>
+          <h3 class="cap-title" data-i18n="caps.c3.title">Docker &amp; Compose Security</h3>
+          <p class="cap-text" data-i18n="caps.c3.desc">
+            Flags unpinned :latest images, root final stages, baked ENV/ARG secrets, privileged containers, host networking, and docker.sock mounts.
+          </p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-tag">AG-PRM</div>
+          <h3 class="cap-title" data-i18n="caps.c4.title">File Permissions</h3>
+          <p class="cap-text" data-i18n="caps.c4.desc">
+            Audits POSIX mode bits on Unix systems for exposed private keys, world-readable secrets, world-writable files, and stray executable bits.
+          </p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-tag">AG-CFG</div>
+          <h3 class="cap-title" data-i18n="caps.c5.title">Configuration Security</h3>
+          <p class="cap-text" data-i18n="caps.c5.desc">
+            Detects disabled TLS verification, active debug flags, permissive wildcard CORS policies, and default credential pairs.
+          </p>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-tag">AG-DEP · AGENTS.md</div>
+          <h3 class="cap-title" data-i18n="caps.c6.title">Dependency &amp; AI Gatekeeper</h3>
+          <p class="cap-text" data-i18n="caps.c6.desc">
+            Validates Go, Node.js, and Python manifests while blocking unsafe AI agent commits via strict --format json output and exit codes.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <blockquote class="signature-quote" data-i18n="footer.quote">
+        🤖 This project was proudly and honorably developed using Artificial Intelligence. And as legendary Turkish artist Orhan Gencebay says in his classic song: 'Hatasız kul olmaz, hatamla sev beni' ('No soul is without fault, love me with my flaws') — neither humans nor AI write flawless code, which is exactly why AlafGadget exists.
+      </blockquote>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <span class="wordmark-sm">AlafGadget</span>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://alafforge.com" target="_blank" rel="noopener noreferrer" class="footer-link">AlafForge</a>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/mtntasci" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.authorGithub">Author GitHub</a>
+          <a href="https://x.com/mtntasci" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.authorX">Author X</a>
+          <a href="https://github.com/mtntasci/AlafGadget" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.repo">Repository</a>
+          <a href="https://alafforge.com" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.ecosystem">AlafForge</a>
+          <a href="https://github.com/mtntasci/AlafGadget/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.license">MIT License</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
