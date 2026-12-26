@@ -26,10 +26,7 @@
       "caps.c5.desc": "Detects disabled TLS verification, active debug flags, permissive wildcard CORS policies, and default credential pairs.",
       "caps.c6.title": "Dependency & AI Gatekeeper",
       "caps.c6.desc": "Validates Go, Node.js, and Python manifests while blocking unsafe AI agent commits via strict --format json output and exit codes.",
-      "footer.quote": "\uD83E\uDD16 This project was proudly and honorably developed using Artificial Intelligence. And as legendary Turkish artist Orhan Gencebay says in his classic song: 'Hatas\u0131z kul olmaz, hatamla sev beni' ('No soul is without fault, love me with my flaws') \u2014 neither humans nor AI write flawless code, which is exactly why AlafGadget exists.",
-      "footer.repo": "Repository",
-      "footer.ecosystem": "AlafForge",
-      "footer.license": "MIT License"
+      "footer.quote": "\uD83E\uDD16 This project was proudly and honorably developed using Artificial Intelligence. And as legendary Turkish artist Orhan Gencebay says in his classic song: 'Hatas\u0131z kul olmaz, hatamla sev beni' ('No soul is without fault, love me with my flaws') \u2014 neither humans nor AI write flawless code, which is exactly why AlafGadget exists."
     },
     tr: {
       "hero.badge": "v0.1.0 · Tek Go Binary · %100 Çevrimdışı",
@@ -53,10 +50,7 @@
       "caps.c5.desc": "Devre dışı TLS doğrulamasını, açık debug bayraklarını, güvensiz wildcard CORS kurallarını ve varsayılan kimlik bilgilerini yakalar.",
       "caps.c6.title": "Bağımlılık & AI Ajan Kapısı",
       "caps.c6.desc": "Go, Node.js ve Python manifestlerini denetler; --format json çıktısı ve çıkış kodlarıyla güvensiz AI ajan commit'lerini durdurur.",
-      "footer.quote": "\uD83E\uDD16 Bu proje, gururla ve onurla yapay zek\u00E2 kullan\u0131larak geli\u015Ftirilmi\u015Ftir. Ve Orhan Gencebay'\u0131n o me\u015Fhur par\u00E7as\u0131nda dedi\u011Fi gibi: 'Hatas\u0131z kul olmaz, hatamla sev beni' \u2014 ne insan ne de yapay zek\u00E2 hatas\u0131z kod yazar; AlafGadget tam da bu y\u00FCzden var.",
-      "footer.repo": "Repo",
-      "footer.ecosystem": "AlafForge",
-      "footer.license": "MIT Lisansı"
+      "footer.quote": "\uD83E\uDD16 Bu proje, gururla ve onurla yapay zek\u00E2 kullan\u0131larak geli\u015Ftirilmi\u015Ftir. Ve Orhan Gencebay'\u0131n o me\u015Fhur par\u00E7as\u0131nda dedi\u011Fi gibi: 'Hatas\u0131z kul olmaz, hatamla sev beni' \u2014 ne insan ne de yapay zek\u00E2 hatas\u0131z kod yazar; AlafGadget tam da bu y\u00FCzden var."
     }
   };
 

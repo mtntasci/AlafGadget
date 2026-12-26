@@ -139,7 +139,7 @@ body {
 
 /* Hero */
 .hero {
-  padding: 72px 24px 44px;
+  padding: 96px 24px 52px;
   text-align: center;
 }
 
@@ -155,7 +155,7 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  margin-bottom: 22px;
+  margin-bottom: 34px;
 }
 
 .pulse-dot {
@@ -167,7 +167,7 @@ body {
 }
 
 .hero-title {
-  margin: 0 auto 18px;
+  margin: 8px auto 22px;
   max-width: 780px;
   font-size: clamp(2.1rem, 5vw, 3.35rem);
   font-weight: 800;
@@ -364,7 +364,7 @@ body {
 
 /* Capabilities Grid */
 .capabilities {
-  padding: 12px 24px 76px;
+  padding: 56px 24px 88px;
 }
 
 .section-head {
@@ -525,7 +525,11 @@ body {
 
 @media (max-width: 600px) {
   .hero {
-    padding: 48px 20px 32px;
+    padding: 68px 20px 36px;
+  }
+
+  .capabilities {
+    padding: 40px 20px 64px;
   }
 
   .container {
