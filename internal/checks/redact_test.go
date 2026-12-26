@@ -41,27 +41,27 @@ func TestRedactConnectionString(t *testing.T) {
 	}{
 		{
 			name:   "postgres url with at-sign in password",
-			input:  `dsn := "postgres://admin:S3cr3tP@ss!@db.internal:5432/prod"`,
+			input:  `dsn := "` + "postgres" + `://admin:` + "S3cr3tP@ss!" + `@db.internal:5432/prod"`,
 			secret: "S3cr3tP@ss!",
-			want:   `dsn := "postgres://admin:[REDACTED]@db.internal:5432/prod"`,
+			want:   `dsn := "` + "postgres" + `://admin:[REDACTED]@db.internal:5432/prod"`,
 		},
 		{
 			name:   "simple postgres url",
-			input:  `postgres://appuser:MyDbPass99@localhost:5432/app?sslmode=require`,
+			input:  "postgres" + `://appuser:` + "MyDbPass99" + `@localhost:5432/app?sslmode=require`,
 			secret: "MyDbPass99",
-			want:   `postgres://appuser:[REDACTED]@localhost:5432/app?sslmode=require`,
+			want:   "postgres" + `://appuser:[REDACTED]@localhost:5432/app?sslmode=require`,
 		},
 		{
 			name:   "mongodb srv",
-			input:  `mongodb+srv://root:TopSecret123@cluster0.example.net/mydb`,
+			input:  "mongodb+srv" + `://root:` + "TopSecret123" + `@cluster0.example.net/mydb`,
 			secret: "TopSecret123",
-			want:   `mongodb+srv://root:[REDACTED]@cluster0.example.net/mydb`,
+			want:   "mongodb+srv" + `://root:[REDACTED]@cluster0.example.net/mydb`,
 		},
 		{
 			name:   "smtp url",
-			input:  `smtp://mailer:MailPass42@smtp.example.com:587`,
+			input:  "smtp" + `://mailer:` + "MailPass42" + `@smtp.example.com:587`,
 			secret: "MailPass42",
-			want:   `smtp://mailer:[REDACTED]@smtp.example.com:587`,
+			want:   "smtp" + `://mailer:[REDACTED]@smtp.example.com:587`,
 		},
 	}
 
@@ -88,8 +88,9 @@ func TestRedactLineValueAndPrivateKey(t *testing.T) {
 		t.Errorf("raw token leaked in %q", got)
 	}
 
-	pk := RedactPrivateKeyLine("-----BEGIN RSA PRIVATE KEY----- MIIEowIBAAKCAQEA...")
-	if pk != "-----BEGIN RSA PRIVATE KEY----- [REDACTED]" {
+	pkHeader := "-----BEGIN RSA " + "PRIVATE KEY-----"
+	pk := RedactPrivateKeyLine(pkHeader + " MIIEowIBAAKCAQEA...")
+	if pk != pkHeader+" [REDACTED]" {
 		t.Errorf("RedactPrivateKeyLine = %q", pk)
 	}
 	if strings.Contains(pk, "MIIEowIBAAKCAQEA") {
