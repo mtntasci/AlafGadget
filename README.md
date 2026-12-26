@@ -1,57 +1,99 @@
 # 🕵️‍♂️ AlafGadget
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-7B61FF.svg?style=flat-square)](LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go)](https://go.dev/)
+[![Mode: 100% Local](https://img.shields.io/badge/Mode-100%25_Local-00E5FF.svg?style=flat-square)](https://gadget.alafforge.com)
+[![Website](https://img.shields.io/badge/Website-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com)
+
 [🇹🇷 Türkçe dokümantasyon için tıklayın (ReadmeTr.md)](ReadmeTr.md)
 
 > 🤖 **This project was proudly and honorably developed using Artificial Intelligence.** *(Yes, this document too!)*
 >
-> 🎵 *While reviewing this project, let's remember the immortal lyrics of the legendary Turkish singer Orhan Gencebay: **"Hatasız kul olmaz, hatamla sev beni"** ("No human is without flaws; love me with my mistakes").* *(And of course, no code is without flaws either—which is exactly why AlafGadget exists!)*
+> 🎵 *As the legendary Turkish artist Orhan Gencebay says in his famous song: **"Hatasız kul olmaz, hatamla sev beni"** ("No one is without faults; love me despite mine"). Neither humans nor AI can write flawless code. That's exactly why AlafGadget exists.*
 
-**Local, deterministic security and configuration inspector for modern codebases and AI coding agents.**
+## Find Security Risks in Your Projects Before They Become Problems
 
-AI-assisted software engineering makes shipping working code faster than ever. **However, code that compiles and runs is not automatically secure, properly configured, or ready for production.**
+**AlafGadget** checks your projects for security risks and configuration mistakes before you commit or deploy. It runs entirely on your computer—without connecting to an external server or AI service. **Your source code never leaves your machine.**
 
-**AlafGadget** (`alafgadget`) closes that gap. It runs locally inside your project directory, performs deterministic static security and configuration inspections without uploading a single byte of source code, and delivers actionable reports for both human developers and AI coding agents.
+You can use AlafGadget in two ways:
+1. **Standalone Terminal App (`alafgadget`):** Opens its own interactive workspace (`gadget >`) showing system health, project details, security scans, and recent security advisories.
+2. **Direct CLI (`alafgadget scan .`):** Runs checks directly from the command line—ideal for scripts, CI/CD pipelines, and AI coding agents.
 
-## ✨ Key Principles
+---
 
-* **100% Local & Offline:** Your source code never leaves your machine. No cloud uploads, no accounts, no telemetry, and no external API calls.
-* **Deterministic Analysis:** Powered by strict rules, AST parsing, and structural config inspection—not probabilistic LLM guesses. Same input always yields the exact same output.
-* **Read-Only Safety:** AlafGadget never modifies, deletes, or auto-rewrites your files. You remain in full control.
-* **Built for Humans & AI Agents:** Features a modern TrueColor terminal UI for developers and a clean, schema-consistent `--format json` output with standardized exit codes for AI coding agents (Antigravity, Claude Code, Cursor, Windsurf) and CI pipelines.
-* **Secret Redaction by Design:** Detected tokens, passwords, and keys are automatically masked (`[REDACTED]`) in both terminal and JSON outputs to prevent secondary leaks.
+## ✨ Why AlafGadget?
 
-## 🖥️ Terminal Preview
+* **100% Local & Works Offline:** No cloud uploads, no accounts, and no telemetry. All security checks run directly on your computer.
+* **No AI Guessing:** Uses clear, predictable rules and code parsing instead of AI guesses. The same code always gives the exact same result.
+* **Read-Only & Safe:** AlafGadget never edits, deletes, or rewrites your files. You decide what to fix.
+* **Automatic Secret Masking:** Passwords, tokens, and keys found in your files are automatically hidden with `[REDACTED]` in all reports.
+* **Built for Developers & AI Agents:** Features an interactive terminal interface for humans, plus clean `--format json` output and standard exit codes for AI coding tools (Antigravity, Claude Code, Cursor, Windsurf).
+
+---
+
+## 🖥️ Two Ways to Use
+
+### 1. Interactive Terminal App
+
+Run `alafgadget` with no arguments to open the standalone terminal environment:
 
 ```text
-   ▄▀█ █░░ ▄▀█ █▀▀ █▀▀ ▄▀█ █▀▄ █▀▀ █▀▀ ▀█▀
-   █▀█ █▄▄ █▀█ █▀░ █▄█ █▀█ █▄▀ █▄█ ██▄ ░█░   v0.1.0 · local deterministic code inspector
+╔══════════════════════════════════════════════════════════════════════════╗
+║                               ALAFGADGET                                 ║
+║             v0.1.0 · Single Go Binary · Works Offline                    ║
+╚══════════════════════════════════════════════════════════════════════════╝
 
-╭─ Scan Context ───────────────────────────────────────────────────────────╮
-│  Target     ./payment-service                                            │
-│  Stacks     Go · Docker · Docker Compose                                 │
-│  Scanned    142 files  ·  6 checks executed  ·  38ms                     │
-╰──────────────────────────────────────────────────────────────────────────╯
+╭─ SYSTEM ─────────────────────────╮  ╭─ PROJECT ──────────────────────────╮
+│  OS        Ubuntu 24.04          │  │  DIRECTORY  /home/user/my-api      │
+│  ARCH      amd64                 │  │  STACKS     Go · Docker · Compose  │
+│  CPU       12%                   │  │  FILES      1,284                  │
+│  MEMORY    5.2 / 16.0 GB         │  │                                    │
+╰──────────────────────────────────╯  ╰────────────────────────────────────╯
 
-  CRITICAL  0    │  HIGH  2    │  MEDIUM  1    │  LOW  0    │  UNKNOWN  0
+COMMANDS
+  scan         Scan current project for security risks
+  info         Show live system information (OS, CPU, RAM, Disk)
+  advisories   Check critical security advisories from the last 10 days
+  help         Show available commands and shortcuts
+  clear        Clear the screen
+  exit         Exit AlafGadget
 
+gadget > scan
+```
+
+*(Note: When online, `advisories` and interactive `scan` can optionally fetch public critical security advisories from the last 10 days via a simple read-only request—without sending any of your project data. Offline? It silently skips advisories without errors.)*
+
+### 2. Direct CLI Mode (For Terminal, CI & AI Agents)
+
+Pass a command directly to run headless checks without opening the interactive screen:
+
+```text
   FAIL  HIGH  AG-SEC-002 · Potential exposed API key
   ├─ File      internal/config/settings.go:24:12
   ├─ Evidence  apiKey := "sk_live_[REDACTED]"
-  ╰─ Detail    A known provider secret token pattern was detected in source code.
+  ╰─ Detail    A known API token pattern was detected in source code.
 
   FAIL  HIGH  AG-SQL-001 · Dynamic SQL query concatenation
   ├─ File      internal/user/repository.go:48:18
   ├─ Evidence  db.Query("SELECT * FROM users WHERE id = " + userID)
-  ╰─ Detail    Unsanitized dynamic string construction in database/sql call.
+  ╰─ Detail    Unsanitized string concatenation in database/sql call.
 
 ╭─ Verdict: BLOCKED (Exit 1) ──────────────────────────────────────────────╮
 │  2 high-severity findings require attention before commit or deploy.     │
 ╰──────────────────────────────────────────────────────────────────────────╯
 ```
 
+---
+
 ## 🚀 Installation
 
-### Build from Source (Go 1.23+)
+### Install with Go (Go 1.23+)
+
+```bash
+go install github.com/mtntasci/AlafGadget/cmd/alafgadget@latest
+```
+
+### Build from Source
 
 ```bash
 git clone https://github.com/mtntasci/AlafGadget.git
@@ -59,60 +101,32 @@ cd AlafGadget
 go build -o alafgadget ./cmd/alafgadget
 ```
 
-Or install directly via `go install`:
+Runs as a single standalone binary on **Linux** (`amd64`, `arm64`), **macOS** (`amd64`, `arm64` / Apple Silicon), and **Windows** (`amd64`).
+
+---
+
+## 🛠️ Quick Commands & Flags
 
 ```bash
-go install github.com/mtntasci/AlafGadget/cmd/alafgadget@latest
-```
-
-### Cross-Platform Support
-
-AlafGadget compiles to a single standalone binary across major platforms:
-
-* **Linux:** `amd64`, `arm64`
-* **macOS:** `amd64`, `arm64` (Apple Silicon)
-* **Windows:** `amd64`
-
-## 🛠️ Usage
-
-AlafGadget supports **two execution modes**:
-
-1. **Standalone Interactive Terminal App (`alafgadget`):** Run without arguments in an interactive terminal to launch the full-screen Bubble Tea TUI app with live `SYSTEM` & `PROJECT` cards, `gadget >` command prompt (history + `Tab` autocomplete), scrollable viewport, and interactive commands.
-2. **Headless CLI / AI Agent Mode (`alafgadget scan ...`):** Pass arguments for direct non-interactive execution with strict `0 / 1 / 2` exit codes and pure `--format json` output.
-
-### Interactive App Commands (`alafgadget`)
-
-| Command | Description |
-| :--- | :--- |
-| `scan [path]` | Run all 6 security checks + optional 10-day advisories + system snapshot + scan performance |
-| `info` | Display live cross-platform host telemetry (OS, CPU, RAM, Disk, Temp) |
-| `advisories` | Show recent critical/high public advisories (last 10 days, silent offline fallback) |
-| `help` | Show command reference and keyboard shortcuts (`↑/↓`, `Tab`, `PgUp/PgDn`, `Ctrl+L`, `Ctrl+C`) |
-| `clear` | Clear output history and restore the welcome dashboard |
-| `exit` | Cleanly exit the terminal application |
-
-### Direct CLI Commands
-
-```bash
-# Launch standalone interactive terminal app
+# Open the standalone interactive terminal app
 alafgadget
 
-# Scan the current project directory
+# Scan the current folder directly from CLI
 alafgadget scan .
 
-# Scan a specific target path
+# Scan another project folder
 alafgadget scan ./my-project
 
-# Output pure JSON (ideal for AI agents and CI/CD)
+# Output pure JSON (best for AI coding agents and CI/CD)
 alafgadget scan . --format json
 
-# Filter output by minimum severity (critical, high, medium, low, info)
+# Show only high and critical findings
 alafgadget scan . --severity high
 
-# Exclude additional directories or file patterns
+# Skip extra folders or file patterns
 alafgadget scan . --exclude testdata --exclude "*.gen.go"
 
-# Disable ANSI colors
+# Turn off terminal colors
 alafgadget scan . --no-color
 
 # Show version or help
@@ -120,185 +134,114 @@ alafgadget version
 alafgadget help
 ```
 
-> **Note:** Positional arguments and flags are order-independent. Both `alafgadget scan . --format json` and `alafgadget scan --format json .` work identically.
+### CLI Flags (`scan`)
 
-### CLI Flags
-
-| Flag | Values / Default | Description |
+| Flag | Values / Default | What It Does |
 | :--- | :--- | :--- |
-| `--format` | `text` (default), `json` | Output format. `json` disables banners, spinners, and ANSI codes. |
-| `--severity` | `critical`, `high`, `medium`, `low`, `info` (default) | Filters displayed findings in both terminal and JSON outputs. |
-| `--exclude` | Repeatable string / glob | Appends paths or patterns to the default exclusion list. |
-| `--no-color` | Boolean (`false`) | Disables colored terminal output (also respects `NO_COLOR=1`). |
-
-Default excluded directories: `.git/`, `node_modules/`, `vendor/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `tmp/`.
+| `--format` | `text` (default), `json` | Chooses visual terminal output or pure JSON. |
+| `--severity` | `critical`, `high`, `medium`, `low`, `info` (default) | Filters findings by minimum severity level in both text and JSON reports. |
+| `--exclude` | Folder or file pattern | Skips additional paths on top of default ignored folders (`.git`, `node_modules`, `vendor`, `dist`, `build`, etc.). |
+| `--no-color` | `false` | Disables ANSI colors (also respects `NO_COLOR=1`). |
 
 ### Exit Codes
 
-| Exit Code | Meaning |
+| Code | Meaning |
 | :--- | :--- |
-| **`0`** | **Passed:** Scan completed with zero `CRITICAL` or `HIGH` findings. |
-| **`1`** | **Blocked:** At least one `CRITICAL` or `HIGH` severity finding was detected. |
-| **`2`** | **Error:** Invalid CLI arguments or target root directory could not be accessed. |
+| **`0`** | **Clean:** Scan finished with zero `CRITICAL` or `HIGH` risks. |
+| **`1`** | **Risks Found:** At least one `CRITICAL` or `HIGH` risk was found. |
+| **`2`** | **Setup Error:** Invalid CLI flag or target project folder could not be opened. |
 
-*(Partial file read or syntax parse errors do not crash the scan with exit code `2`; instead, the affected check is marked as `UNKNOWN` and reported under the `errors` array so failures are never silently treated as `PASS`.)*
+*(If an individual file cannot be read or parsed during a scan, AlafGadget does not crash—it marks that check as `UNKNOWN` and lists the issue under `errors` so unreadable files are never silently counted as safe.)*
 
-## 🔍 Core Inspection Modules (MVP)
+---
 
-AlafGadget runs **6 independent, panic-isolated checks**:
+## 🔍 Six Essential Checks. No Cloud. No AI.
+
+Every check runs directly on your computer, masks sensitive values, and works without an internet connection.
 
 ### 1. Secrets Detection (`secrets`)
+Finds private keys, API tokens, passwords embedded in connection strings, and exposed `.env` files.
 
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
-| `AG-SEC-001` | `CRITICAL` | Exposed private key blocks (`RSA`, `EC`, `OPENSSH`, `DSA`, `PGP`). |
-| `AG-SEC-002` | `HIGH` | Known provider API keys & tokens (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic, etc.). |
-| `AG-SEC-003` | `HIGH` | Embedded credentials inside connection strings (`postgres://`, `mysql://`, `mongodb+srv://`, `smtp://`). |
-| `AG-SEC-004` | `MEDIUM` | Hardcoded password/secret variable assignments (filters out `os.Getenv`, `${VAR}`, and placeholders). |
-| `AG-SEC-005` | `MEDIUM` | Populated `.env` / `.env.production` files tracked or left unignored by `.gitignore`. |
+| `AG-SEC-001` | `CRITICAL` | Private key blocks (`RSA`, `EC`, `OPENSSH`, `DSA`, `PGP`). |
+| `AG-SEC-002` | `HIGH` | API keys & tokens (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic, etc.). |
+| `AG-SEC-003` | `HIGH` | Passwords inside connection strings (`postgres://`, `mysql://`, `mongodb+srv://`, `smtp://`). |
+| `AG-SEC-004` | `MEDIUM` | Hardcoded passwords and secrets in code (ignores `os.Getenv`, `${VAR}`, and sample placeholders). |
+| `AG-SEC-005` | `MEDIUM` | Real `.env` / `.env.production` files that are not ignored in `.gitignore`. |
 
 ### 2. SQL Injection Detection (`sql`)
+Checks Go `database/sql` calls using AST analysis and scans JavaScript, TypeScript, Python, PHP, and Ruby files for unsafe SQL queries.
 
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
-| `AG-SQL-001` | `HIGH` | **Go AST:** Dynamic string concatenation (`+`) or `fmt.Sprintf` directly inside `database/sql` query/exec methods. |
-| `AG-SQL-002` | `MEDIUM` | **Go AST:** Dynamic runtime variable concatenation into SQL statement variables. |
-| `AG-SQL-003` | `HIGH` | **Polyglot Regex:** Direct variable interpolation/concatenation in SQL queries across `.js`, `.ts`, `.py`, `.php`, and `.rb`. |
+| `AG-SQL-001` | `HIGH` | **Go AST:** String concatenation (`+`) or `fmt.Sprintf` directly inside `database/sql` query calls. |
+| `AG-SQL-002` | `MEDIUM` | **Go AST:** Variables dynamically concatenated into SQL query strings. |
+| `AG-SQL-003` | `HIGH` | **Multi-Language:** Unsafe variable interpolation in SQL strings across `.js`, `.ts`, `.py`, `.php`, and `.rb`. |
 
 ### 3. Docker & Compose Security (`docker`)
+Catches risky container settings in `Dockerfile` and `docker-compose.yml` files.
 
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
-| `AG-DOC-001` | `MEDIUM` | Unpinned base image or `:latest` tag in `FROM` (`scratch` exempted). |
-| `AG-DOC-002` | `MEDIUM` | Missing `USER` directive or running as `root` / `0` in the final build stage. |
-| `AG-DOC-003` | `HIGH` | Hardcoded secrets defined inside Dockerfile `ENV` or `ARG` instructions. |
-| `AG-DOC-004` | `LOW` | Exposing sensitive administrative ports (e.g., `22`, `2375`). |
-| `AG-DOC-005` | `CRITICAL` | `privileged: true` enabled in `docker-compose` services. |
-| `AG-DOC-006` | `HIGH` | Host network mode, mounted `/var/run/docker.sock`, or dangerous `cap_add` (`SYS_ADMIN`, `ALL`). |
+| `AG-DOC-001` | `MEDIUM` | Unpinned images or `:latest` tags in `FROM` (`scratch` excluded). |
+| `AG-DOC-002` | `MEDIUM` | Missing `USER` or running as `root` in the final build stage. |
+| `AG-DOC-003` | `HIGH` | Secrets hardcoded in `ENV` or `ARG` instructions. |
+| `AG-DOC-004` | `LOW` | Exposed admin ports such as `22` or `2375`. |
+| `AG-DOC-005` | `CRITICAL` | `privileged: true` containers in `docker-compose`. |
+| `AG-DOC-006` | `HIGH` | `network_mode: host`, mounted `/var/run/docker.sock`, or dangerous capabilities (`SYS_ADMIN`, `ALL`). |
 
 ### 4. File Permissions (`permissions`)
+Checks Unix/Linux/macOS file permissions for exposed keys and overly open files *(safely skipped on Windows)*.
 
-*(Evaluated on Unix/Linux/macOS; safely skipped on Windows where POSIX permission bits do not apply.)*
-
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
-| `AG-PRM-001` | `CRITICAL` | Private key files (`*.pem`, `*.key`, `id_rsa`, `id_ed25519`) accessible to group or others. |
-| `AG-PRM-002` | `HIGH` | Sensitive config files (`.env*`, `*secret*`, `*credentials*`) readable or writable by world. |
-| `AG-PRM-003` | `HIGH` | World-writable files (`0002`) inside the project tree. |
-| `AG-PRM-004` | `LOW` | Unnecessary executable bits set on source or data files (`.go`, `.json`, `.yaml`, `.md`, `.sql`, `.env`). |
+| `AG-PRM-001` | `CRITICAL` | Private key files (`*.pem`, `*.key`, `id_rsa`, `id_ed25519`) readable by group or others. |
+| `AG-PRM-002` | `HIGH` | Sensitive files (`.env*`, `*secret*`, `*credentials*`) open to everyone. |
+| `AG-PRM-003` | `HIGH` | Files writable by everyone (`world-writable`). |
+| `AG-PRM-004` | `LOW` | Unnecessary executable permissions on code or config files (`.go`, `.json`, `.yaml`, `.md`, `.sql`, `.env`). |
 
 ### 5. Configuration Security (`configuration`)
+Spots unsafe settings left behind during development.
 
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
 | `AG-CFG-001` | `HIGH` | Disabled TLS verification (`InsecureSkipVerify: true`, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`, `sslmode=disable`). |
-| `AG-CFG-002` | `MEDIUM` | Debug mode or verbose stack trace exposure enabled (`DEBUG=true`, `APP_DEBUG=true`). |
-| `AG-CFG-003` | `MEDIUM` | Permissive wildcard CORS (`*`) combined with credentials or unrestricted origin policies. |
-| `AG-CFG-004` | `HIGH` | Default credentials left in configuration files (`admin:admin`, `root:root`, `postgres:postgres`). |
+| `AG-CFG-002` | `MEDIUM` | Enabled debug modes (`DEBUG=true`, `APP_DEBUG=true`). |
+| `AG-CFG-003` | `MEDIUM` | Overly permissive wildcard CORS (`*`) policies. |
+| `AG-CFG-004` | `HIGH` | Default usernames and passwords (`admin:admin`, `root:root`, `postgres:postgres`). |
 
-### 6. Dependency Configuration (`dependencies`)
+### 6. Dependency Checks (`dependencies`)
+Inspects Go, Node.js, and Python dependency files offline without sending package lists over the network.
 
-*(Offline manifest configuration inspection—no external CVE network lookups in MVP.)*
-
-| Rule ID | Severity | Description |
+| Rule | Severity | What It Finds |
 | :--- | :--- | :--- |
-| `AG-DEP-001` | `MEDIUM` | Local filesystem `replace` directives (`../`, `./`) leaked in `go.mod`. |
-| `AG-DEP-002` | `HIGH` | Wildcard (`*`, `latest`) or insecure (`http://`, `git://`) dependencies in `package.json`. |
+| `AG-DEP-001` | `MEDIUM` | Local folder `replace` paths (`../`, `./`) left inside `go.mod`. |
+| `AG-DEP-002` | `HIGH` | Wildcard (`*`, `latest`) or unencrypted (`http://`, `git://`) packages in `package.json`. |
 | `AG-DEP-003` | `LOW` | Unpinned package versions in `requirements.txt` or `pyproject.toml`. |
-| `AG-DEP-004` | `LOW` | Missing lockfile (`go.sum`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`). |
+| `AG-DEP-004` | `LOW` | Missing lockfiles (`go.sum`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`). |
 
-## 🤖 AI Coding Agent Integration
+---
 
-AlafGadget is designed to act as an independent verification gate for AI coding assistants (**Antigravity / `agy`**, **Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**).
+## 🤖 Using with AI Coding Agents
 
-Add the following rules to your project's `AGENTS.md` (or `.cursorrules` / `CLAUDE.md`):
+AI coding tools write working code fast, but they can miss security details. Add this block to your project's `AGENTS.md` (or `CLAUDE.md` / `.cursorrules`) so your AI assistant checks its own work before committing:
 
 ```markdown
-## AlafGadget Verification Gate
+## AlafGadget Security Check
 
-Before creating a Git commit or pushing changes:
+Before running `git commit` or `git push`:
 
 1. Run `alafgadget scan . --format json`.
-2. Inspect `status`, `summary`, `findings`, and `errors`.
-3. If any `CRITICAL` or `HIGH` finding is present (Exit Code `1`), STOP immediately.
-4. Present the findings clearly to the user and ask how to proceed.
-5. Never treat `UNKNOWN` checks or entries in `errors` as a clean pass.
-6. Do not modify files to silence findings without explicit user approval.
+2. Check `status`, `summary`, `findings`, and `errors`.
+3. If any `CRITICAL` or `HIGH` finding exists (Exit Code `1`), STOP and do not commit.
+4. Show the findings to the user and ask how they want to proceed.
+5. Do not treat `UNKNOWN` checks or `errors` as a clean pass.
 ```
 
-## 📄 JSON Output Schema
+---
 
-```json
-{
-  "tool": "alafgadget",
-  "version": "0.1.0",
-  "project": "payment-service",
-  "status": "FAIL",
-  "min_severity": "info",
-  "duration_ms": 38,
-  "summary": {
-    "files_scanned": 142,
-    "checks_executed": 6,
-    "checks_passed": 4,
-    "checks_failed": 2,
-    "checks_unknown": 0,
-    "critical": 0,
-    "high": 2,
-    "medium": 0,
-    "low": 0,
-    "info": 0,
-    "total_findings": 2,
-    "filtered_out": 0,
-    "error_count": 0
-  },
-  "checks": [
-    { "id": "secrets", "status": "FAIL" },
-    { "id": "sql", "status": "FAIL" },
-    { "id": "docker", "status": "PASS" },
-    { "id": "permissions", "status": "PASS" },
-    { "id": "configuration", "status": "PASS" },
-    { "id": "dependencies", "status": "PASS" }
-  ],
-  "findings": [
-    {
-      "check_id": "secrets",
-      "rule_id": "AG-SEC-002",
-      "severity": "high",
-      "file": "internal/config/settings.go",
-      "line": 24,
-      "column": 12,
-      "title": "Potential exposed API key",
-      "description": "A known API key token pattern was detected in source code.",
-      "evidence": "apiKey := \"sk_live_[REDACTED]\""
-    }
-  ],
-  "errors": []
-}
-```
-
-## 🏗️ Architecture & Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, design rules, known limitations, and a step-by-step guide to adding new check modules.
-
-AlafGadget follows a clean modular monolith layout with strict dependency discipline (`stdlib` first, plus battle-tested parsers for YAML/TOML/`go.mod` and Lipgloss for terminal rendering):
-
-```text
-cmd/alafgadget/     # Minimal CLI entrypoint
-internal/
-  ├── app/          # End-to-end execution & exit code orchestration
-  ├── cli/          # Position-independent argument wrapper
-  ├── ui/           # Lipgloss TrueColor banner, theme & TTY spinner
-  ├── scanner/      # Streaming file reader, binary detector & symlink guard
-  ├── project/      # Multi-stack manifest detection
-  ├── engine/       # Check registry, panic isolation & deterministic sorting
-  ├── checks/       # Independent check implementations + central redaction
-  └── report/       # Severity filtering, terminal renderer & JSON encoder
-testdata/           # Isolated positive, negative & edge-case test fixtures
-```
-
-### Running Quality Checks
-
-Every check requires Test-Driven Development (TDD) coverage across positive, negative, redaction, determinism, and error-handling scenarios:
+## 🧪 Development & Testing
 
 ```bash
 gofmt -l .
@@ -307,13 +250,11 @@ go test -race ./...
 ./alafgadget scan . --exclude testdata
 ```
 
-## 🗺️ Roadmap
+---
 
-* [x] Deterministic local inspection engine & 6 core security checks (`v0.1.0`)
-* [ ] Optional Git `pre-commit` / `pre-push` hook installer
-* [ ] Diff-aware fast scanning (`--changed` via Git working tree)
-* [ ] Behavioral Test Gap Analysis layer (identifying untested critical module scenarios)
+## ⚖️ Open Source & License
 
-## 📜 License
-
-Released under the [MIT License](LICENSE).
+> **AlafGadget** is free and open-source software—part of the **[AlafForge](https://alafforge.com)** developer ecosystem ([gadget.alafforge.com](https://gadget.alafforge.com)). Feel free to use, inspect, fork, and improve it in personal or commercial projects.
+>
+> 📄 Released under the **[MIT License (`LICENSE`)](./LICENSE)**.  
+> *Copyright © 2026 [Metin Taşçı (`@mtntasci`)](https://github.com/mtntasci) · [X / Twitter](https://x.com/mtntasci)*

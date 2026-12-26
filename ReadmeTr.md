@@ -1,57 +1,99 @@
 # 🕵️‍♂️ AlafGadget
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-7B61FF.svg?style=flat-square)](LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go)](https://go.dev/)
+[![Mod: %100 Yerel](https://img.shields.io/badge/Mod-%25100_Yerel-00E5FF.svg?style=flat-square)](https://gadget.alafforge.com)
+[![Web Sitesi](https://img.shields.io/badge/Web-gadget.alafforge.com-111520.svg?style=flat-square)](https://gadget.alafforge.com)
+
 [🇬🇧 Click here for English documentation (README.md)](README.md)
 
 > 🤖 **Bu proje, gururla ve onurla yapay zekâ kullanılarak geliştirilmiştir.** *(Evet, bu doküman da!)*
 >
-> 🎵 *Projeyi incelerken ünlü Türk sanatçı Orhan Gencebay'ın o ölümsüz parçasındaki sözleri unutmayalım: **"Hatasız kul olmaz, hatamla sev beni."*** *(Ve tabii ki hatasız kod da olmaz; AlafGadget tam da bu yüzden var!)*
+> 🎵 *Usta sanatçımız Orhan Gencebay'ın meşhur eserinde söylediği gibi: **"Hatasız kul olmaz, hatamla sev beni."** Ne insan ne de yapay zekâ hatasız kod yazabilir. AlafGadget tam da bu nedenle var.*
 
-**Modern kod tabanları ve yapay zekâ kodlama ajanları için yerel, deterministik güvenlik ve yapılandırma denetçisi.**
+## Projelerinizdeki Güvenlik Risklerini Önceden Tespit Edin
 
-Yapay zekâ destekli yazılım geliştirme araçları, çalışan kod üretmeyi her zamankinden daha hızlı hale getirdi. **Ancak bir kodun derlenmesi ve çalışıyor olması; güvenli olduğu, doğru yapılandırıldığı veya canlı (production) ortama hazır olduğu anlamına gelmez.**
+**AlafGadget**, kodunuzu commit etmeden veya yayına almadan önce projelerinizi güvenlik risklerine ve yapılandırma hatalarına karşı kontrol eder. Tamamen kendi bilgisayarınızda çalışır; bir sunucuya bağlanmaz, yapay zekâ servisi kullanmaz ve **kaynak kodlarınızı hiçbir yere göndermez.**
 
-**AlafGadget** (`alafgadget`), tam olarak bu boşluğu kapatır. Proje dizininizde yerel olarak çalışır; kaynak kodunuzun tek bir baytını bile dışarıya yüklemeden deterministik statik güvenlik ve yapılandırma denetimleri gerçekleştirir. Hem geliştiriciler hem de yapay zekâ kodlama ajanları için net ve uygulanabilir raporlar üretir.
+AlafGadget'ı iki farklı şekilde kullanabilirsiniz:
+1. **Bağımsız Terminal Uygulaması (`alafgadget`):** Sistem durumunu, proje özetini, güvenlik taramalarını ve güncel güvenlik duyurularını gösteren kendi interaktif ekranını (`gadget >`) açar.
+2. **Doğrudan Komut Satırı (`alafgadget scan .`):** Ekran açmadan doğrudan tarama yapar; otomasyonlar, CI/CD süreçleri ve AI kodlama ajanları için idealdir.
 
-## ✨ Temel Prensipler
+---
 
-* **%100 Yerel ve Çevrimdışı:** Kaynak kodunuz asla bilgisayarınızdan dışarı çıkmaz. Buluta yükleme yok, üyelik yok, telemetri yok ve harici API çağrısı yok.
-* **Deterministik Analiz:** Olasılıksal LLM tahminlerine değil; kesin kurallara, AST (Soyut Sözdizimi Ağacı) ayrıştırmasına ve yapısal konfigürasyon analizine dayanır. Aynı girdi her zaman birebir aynı çıktıyı üretir.
-* **Salt Okunur (Read-Only) Güvenlik:** AlafGadget dosyalarınızı asla değiştirmez, silmez veya otomatik olarak yeniden yazmaz. Kontrol tamamen sizdedir.
-* **İnsanlar ve AI Ajanları İçin Tasarlandı:** Geliştiriciler için modern bir TrueColor terminal arayüzü; yapay zekâ ajanları (Antigravity, Claude Code, Cursor, Windsurf) ve CI/CD süreçleri içinse standart çıkış kodlarına sahip saf `--format json` çıktısı sunar.
-* **Tasarımdan Gelen Sır Maskeleme:** Tespit edilen anahtarlar, parolalar ve token'lar ikincil veri sızıntılarını önlemek amacıyla hem terminal hem de JSON çıktılarında otomatik olarak maskelenir (`[REDACTED]`).
+## ✨ Neden AlafGadget?
 
-## 🖥️ Terminal Önizlemesi
+* **%100 Yerel ve Çevrimdışı Çalışır:** Buluta kod yükleme, üyelik veya kullanım takibi (telemetri) yoktur. Bütün kontroller doğrudan bilgisayarınızda çalışır.
+* **Yapay Zekâ Tahmini Yok:** Tahminlere değil, net kurallara ve kod analizine dayanır. Aynı kodda her zaman aynı sonucu verir.
+* **Salt Okunur ve Güvenli:** Dosyalarınızı asla değiştirmez, silmez veya kendi kendine düzeltmeye çalışmaz. Son karar her zaman sizdedir.
+* **Otomatik Gizli Bilgi Maskeleme:** Dosyalarda tespit edilen parola, anahtar ve token'lar raporlarda otomatik olarak `[REDACTED]` ile gizlenir.
+* **Geliştiriciler ve AI Ajanları İçin Uygun:** İnsanlar için şık bir terminal uygulaması, AI kodlama araçları (Antigravity, Claude Code, Cursor, Windsurf) içinse temiz `--format json` çıktısı ve standart çıkış kodları sunar.
+
+---
+
+## 🖥️ İki Farklı Kullanım Biçimi
+
+### 1. İnteraktif Terminal Uygulaması
+
+Hiçbir parametre vermeden `alafgadget` yazdığınızda uygulamanın kendi çalışma ekranı açılır:
 
 ```text
-   ▄▀█ █░░ ▄▀█ █▀▀ █▀▀ ▄▀█ █▀▄ █▀▀ █▀▀ ▀█▀
-   █▀█ █▄▄ █▀█ █▀░ █▄█ █▀█ █▄▀ █▄█ ██▄ ░█░   v0.1.0 · local deterministic code inspector
+╔══════════════════════════════════════════════════════════════════════════╗
+║                               ALAFGADGET                                 ║
+║             v0.1.0 · Tek Go Dosyası · Çevrimdışı Çalışır                 ║
+╚══════════════════════════════════════════════════════════════════════════╝
 
-╭─ Scan Context ───────────────────────────────────────────────────────────╮
-│  Target     ./payment-service                                            │
-│  Stacks     Go · Docker · Docker Compose                                 │
-│  Scanned    142 files  ·  6 checks executed  ·  38ms                     │
-╰──────────────────────────────────────────────────────────────────────────╯
+╭─ SYSTEM ─────────────────────────╮  ╭─ PROJECT ──────────────────────────╮
+│  OS        Ubuntu 24.04          │  │  DIRECTORY  /home/user/my-api      │
+│  ARCH      amd64                 │  │  STACKS     Go · Docker · Compose  │
+│  CPU       12%                   │  │  FILES      1,284                  │
+│  MEMORY    5.2 / 16.0 GB         │  │                                    │
+╰──────────────────────────────────╯  ╰────────────────────────────────────╯
 
-  CRITICAL  0    │  HIGH  2    │  MEDIUM  1    │  LOW  0    │  UNKNOWN  0
+COMMANDS
+  scan         Mevcut projeyi güvenlik risklerine karşı tara
+  info         Anlık sistem bilgilerini göster (OS, CPU, RAM, Disk)
+  advisories   Son 10 günün kritik güvenlik duyurularını kontrol et
+  help         Kullanılabilir komutları ve kısayolları göster
+  clear        Ekranı temizle
+  exit         AlafGadget'tan çık
 
+gadget > scan
+```
+
+*(Not: İnternet bağlantısı varsa `advisories` ve interaktif `scan` komutları, proje verilerinizi dışarı göndermeden yalnızca genel güvenlik bültenlerinden son 10 günün kritik duyurularını çekebilir. İnternet yoksa hata vermeden sessizce bu adımı atlar.)*
+
+### 2. Doğrudan CLI Kullanımı (Terminal, CI ve AI Ajanları İçin)
+
+Komutu doğrudan parametreyle çalıştırarak hızlıca rapor alabilirsiniz:
+
+```text
   FAIL  HIGH  AG-SEC-002 · Potential exposed API key
   ├─ File      internal/config/settings.go:24:12
   ├─ Evidence  apiKey := "sk_live_[REDACTED]"
-  ╰─ Detail    A known provider secret token pattern was detected in source code.
+  ╰─ Detail    A known API token pattern was detected in source code.
 
   FAIL  HIGH  AG-SQL-001 · Dynamic SQL query concatenation
   ├─ File      internal/user/repository.go:48:18
   ├─ Evidence  db.Query("SELECT * FROM users WHERE id = " + userID)
-  ╰─ Detail    Unsanitized dynamic string construction in database/sql call.
+  ╰─ Detail    Unsanitized string concatenation in database/sql call.
 
 ╭─ Verdict: BLOCKED (Exit 1) ──────────────────────────────────────────────╮
 │  2 high-severity findings require attention before commit or deploy.     │
 ╰──────────────────────────────────────────────────────────────────────────╯
 ```
 
+---
+
 ## 🚀 Kurulum
 
-### Kaynak Koddan Derleme (Go 1.23+)
+### Go ile Hızlı Kurulum (Go 1.23+)
+
+```bash
+go install github.com/mtntasci/AlafGadget/cmd/alafgadget@latest
+```
+
+### Kaynak Koddan Derleme
 
 ```bash
 git clone https://github.com/mtntasci/AlafGadget.git
@@ -59,244 +101,147 @@ cd AlafGadget
 go build -o alafgadget ./cmd/alafgadget
 ```
 
-Veya doğrudan `go install` ile kurulum:
+Tek bir bağımsız dosya (single binary) olarak **Linux** (`amd64`, `arm64`), **macOS** (`amd64`, `arm64` / Apple Silicon) ve **Windows** (`amd64`) üzerinde çalışır.
+
+---
+
+## 🛠️ Temel Komutlar ve Parametreler
 
 ```bash
-go install github.com/mtntasci/AlafGadget/cmd/alafgadget@latest
-```
-
-### Çapraz Platform Desteği
-
-AlafGadget ana işletim sistemleri için tek bir bağımsız çalıştırılabilir (binary) dosyaya derlenir:
-
-* **Linux:** `amd64`, `arm64`
-* **macOS:** `amd64`, `arm64` (Apple Silicon)
-* **Windows:** `amd64`
-
-## 🛠️ Kullanım
-
-AlafGadget **iki çalışma modunu** destekler:
-
-1. **Bağımsız İnteraktif Terminal Uygulaması (`alafgadget`):** Etkileşimli bir terminalde parametresiz çalıştırıldığında canlı `SYSTEM` & `PROJECT` kartları, geçmiş + `Tab` tamamlamalı `gadget >` komut çubuğu ve kaydırılabilir ekranıyla tam ekran Bubble Tea TUI uygulamasını açar.
-2. **Headless CLI / AI Ajan Modu (`alafgadget scan ...`):** Argüman verildiğinde doğrudan tarama motorunu çalıştırır; saf `--format json` çıktısı ve `0 / 1 / 2` çıkış kodları üretir.
-
-### İnteraktif Uygulama Komutları (`alafgadget`)
-
-| Komut | Açıklama |
-| :--- | :--- |
-| `scan [yol]` | 6 güvenlik kontrolü + son 10 gün duyuruları + sistem özeti + performans raporu |
-| `info` | Canlı sistem telemetrisi (OS, CPU, RAM, Disk, Sıcaklık) |
-| `advisories` | Son 10 günün kritik/yüksek genel güvenlik duyuruları (çevrimdışında sessiz) |
-| `help` | Komut rehberi ve klavye kısayolları (`↑/↓`, `Tab`, `PgUp/PgDn`, `Ctrl+L`, `Ctrl+C`) |
-| `clear` | Çıktı geçmişini temizleyip ana dashboard'a döner |
-| `exit` | Terminal uygulamasından temizce çıkar |
-
-### Doğrudan CLI Komutları
-
-```bash
-# Bağımsız interaktif terminal uygulamasını başlat
+# Bağımsız interaktif terminal uygulamasını aç
 alafgadget
 
-# Mevcut proje dizinini tara
+# Mevcut klasörü doğrudan komut satırından tara
 alafgadget scan .
 
-# Belirli bir hedef dizini tara
+# Başka bir proje klasörünü tara
 alafgadget scan ./projem
 
-# Saf JSON çıktısı üret (AI ajanları ve CI/CD için idealdir)
+# Saf JSON raporu al (AI kodlama ajanları ve CI/CD için)
 alafgadget scan . --format json
 
-# Minimum önem derecesine göre çıktıyı filtrele (critical, high, medium, low, info)
+# Yalnızca yüksek ve kritik önemdeki riskleri göster
 alafgadget scan . --severity high
 
-# Ek dizin veya dosya desenlerini tarama dışı bırak
+# Belirli klasör veya dosya kalıplarını tarama dışı bırak
 alafgadget scan . --exclude testdata --exclude "*.gen.go"
 
-# ANSI terminal renklerini kapat
+# Renkli çıktıyı kapat
 alafgadget scan . --no-color
 
-# Sürüm veya yardım bilgisini göster
+# Sürüm ve yardım bilgilerini göster
 alafgadget version
 alafgadget help
 ```
 
-> **Not:** Konumsal argümanlar ve bayraklar sıra bağımsızdır. Hem `alafgadget scan . --format json` hem de `alafgadget scan --format json .` aynı şekilde çalışır.
+### CLI Parametreleri (`scan`)
 
-### CLI Parametreleri
-
-| Parametre | Değerler / Varsayılan | Açıklama |
+| Parametre | Değerler / Varsayılan | Ne İşe Yarar? |
 | :--- | :--- | :--- |
-| `--format` | `text` (varsayılan), `json` | Çıktı formatı. `json` seçildiğinde logo, animasyon ve ANSI renk kodları kapatılır. |
-| `--severity` | `critical`, `high`, `medium`, `low`, `info` (varsayılan) | Hem terminal hem de JSON çıktısındaki bulguları minimum seviyeye göre filtreler. |
-| `--exclude` | Tekrarlanabilir metin / glob | Varsayılan hariç tutma listesine yeni yol veya desenler ekler. |
-| `--no-color` | Mantıksal (`false`) | Renkli terminal çıktısını kapatır (`NO_COLOR=1` ortam değişkenini de destekler). |
-
-Varsayılan olarak hariç tutulan dizinler: `.git/`, `node_modules/`, `vendor/`, `dist/`, `build/`, `coverage/`, `.next/`, `.cache/`, `tmp/`.
+| `--format` | `text` (varsayılan), `json` | Görsel terminal raporu veya saf JSON çıktısı seçer. |
+| `--severity` | `critical`, `high`, `medium`, `low`, `info` (varsayılan) | Hem terminal hem de JSON raporunda gösterilecek minimum risk seviyesini belirler. |
+| `--exclude` | Klasör veya dosya kalıbı | Varsayılan hariç tutulan klasörlere (`.git`, `node_modules`, `vendor`, `dist`, `build` vb.) ek olarak atlanacak yolları belirler. |
+| `--no-color` | `false` | Terminal renklerini kapatır (`NO_COLOR=1` değişkenini de tanır). |
 
 ### Çıkış Kodları (Exit Codes)
 
-| Çıkış Kodu | Anlamı |
+| Kod | Anlamı |
 | :--- | :--- |
-| **`0`** | **Geçti (Passed):** Tarama tamamlandı ve hiçbir `CRITICAL` veya `HIGH` bulguya rastlanmadı. |
-| **`1`** | **Engellendi (Blocked):** En az bir adet `CRITICAL` veya `HIGH` önem dereceli bulgu tespit edildi. |
-| **`2`** | **Hata (Error):** Geçersiz CLI argümanı veya hedef proje kök dizinine erişilemedi. |
+| **`0`** | **Temiz:** Tarama tamamlandı, hiçbir `CRITICAL` veya `HIGH` risk bulunmadı. |
+| **`1`** | **Risk Bulundu:** En az bir adet `CRITICAL` veya `HIGH` seviyesinde bulgu tespit edildi. |
+| **`2`** | **Çalıştırma Hatası:** Geçersiz komut parametresi veya hedef proje klasörü açılamadı. |
 
-*(Tekil dosya okuma veya sözdizimi ayrıştırma hataları taramayı `exit 2` ile çökertmez; bunun yerine ilgili kontrol `UNKNOWN` olarak işaretlenir ve `errors` dizisinde raporlanır. Böylece kontrol edilemeyen hiçbir dosya sessizce güvenli sayılmaz.)*
+*(Tarama sırasında okunamayan veya bozuk tekil bir dosya olursa AlafGadget çökmez; ilgili kontrolü `UNKNOWN` olarak işaretler ve `errors` listesinde gösterir. Böylece kontrol edilemeyen hiçbir dosya yanlışlıkla "güvenli" sayılmaz.)*
 
-## 🔍 Çekirdek Denetim Modülleri (MVP)
+---
 
-AlafGadget birbirinden tamamen bağımsız ve hata izoleli **6 çekirdek kontrol modülü** çalıştırır:
+## 🔍 Altı Temel Kontrol. Bulut Yok. Yapay Zekâ Yok.
+
+Bütün kontroller doğrudan bilgisayarınızda çalışır, hassas bilgileri maskeler ve internet bağlantısı olmadan sonuç verir.
 
 ### 1. Gizli Bilgi Tespiti (`secrets`)
+Özel anahtarları, API token'larını, bağlantı adreslerine gömülmüş parolaları ve açıkta kalmış `.env` dosyalarını tespit eder.
 
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-SEC-001` | `CRITICAL` | İfşa olmuş özel anahtar (private key) blokları (`RSA`, `EC`, `OPENSSH`, `DSA`, `PGP`). |
-| `AG-SEC-002` | `HIGH` | Bilinen sağlayıcı API anahtarları ve token'ları (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic vb.). |
-| `AG-SEC-003` | `HIGH` | Bağlantı dizgileri (connection string) içine gömülü parolalar (`postgres://`, `mysql://`, `mongodb+srv://`, `smtp://`). |
-| `AG-SEC-004` | `MEDIUM` | Kod içine sabit yazılmış (hardcoded) parola/sır atamaları (`os.Getenv`, `${VAR}` ve örnek değerler filtrelenir). |
-| `AG-SEC-005` | `MEDIUM` | `.gitignore` ile hariç tutulmamış ve gerçek değerler içeren `.env` / `.env.production` dosyaları. |
+| `AG-SEC-001` | `CRITICAL` | Açıkta kalmış özel anahtar blokları (`RSA`, `EC`, `OPENSSH`, `DSA`, `PGP`). |
+| `AG-SEC-002` | `HIGH` | Bilinen servislere ait API anahtarları ve token'lar (AWS, GitHub, Stripe, Slack, OpenAI, Anthropic vb.). |
+| `AG-SEC-003` | `HIGH` | Bağlantı adreslerine gömülmüş parolalar (`postgres://`, `mysql://`, `mongodb+srv://`, `smtp://`). |
+| `AG-SEC-004` | `MEDIUM` | Kod içine sabit yazılmış parola ve sırlar (`os.Getenv`, `${VAR}` ve örnek değerler hariç tutulur). |
+| `AG-SEC-005` | `MEDIUM` | `.gitignore` listesine eklenmemiş gerçek `.env` / `.env.production` dosyaları. |
 
-### 2. SQL Injection Tespiti (`sql`)
+### 2. SQL Enjeksiyonu Tespiti (`sql`)
+Go'daki `database/sql` çağrılarını AST analiziyle kontrol eder; JavaScript, TypeScript, Python, PHP ve Ruby kodlarında güvensiz SQL sorgularını tarar.
 
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-SQL-001` | `HIGH` | **Go AST:** `database/sql` sorgu/çalıştırma metodları içinde doğrudan dinamik metin birleştirme (`+`) veya `fmt.Sprintf` kullanımı. |
-| `AG-SQL-002` | `MEDIUM` | **Go AST:** SQL ifadeleri taşıyan değişkenlere çalışma zamanı değişkenlerinin dinamik olarak eklenmesi. |
-| `AG-SQL-003` | `HIGH` | **Çoklu Dil Regex:** `.js`, `.ts`, `.py`, `.php` ve `.rb` dosyalarındaki SQL sorgularında doğrudan değişken interpolasyonu/birleştirmesi. |
+| `AG-SQL-001` | `HIGH` | **Go AST:** `database/sql` sorguları içinde doğrudan metin birleştirme (`+`) veya `fmt.Sprintf` kullanımı. |
+| `AG-SQL-002` | `MEDIUM` | **Go AST:** SQL sorgu metinlerine dışarıdan dinamik değişken eklenmesi. |
+| `AG-SQL-003` | `HIGH` | **Çoklu Dil:** `.js`, `.ts`, `.py`, `.php` ve `.rb` dosyalarındaki SQL sorgularında güvensiz değişken birleştirme. |
 
 ### 3. Docker ve Compose Güvenliği (`docker`)
+`Dockerfile` ve `docker-compose.yml` dosyalarındaki riskli konteyner ayarlarını yakalar.
 
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-DOC-001` | `MEDIUM` | `FROM` satırında sabitlenmemiş imaj veya `:latest` etiketi kullanımı (`scratch` hariç). |
-| `AG-DOC-002` | `MEDIUM` | Son derleme aşamasında (final stage) `USER` tanımlanmaması veya `root` / `0` kullanıcısıyla çalışılması. |
-| `AG-DOC-003` | `HIGH` | Dockerfile `ENV` veya `ARG` talimatları içine sabit yazılmış gizli bilgiler. |
-| `AG-DOC-004` | `LOW` | Hassas yönetim portlarının (`22`, `2375` vb.) dışa açılması. |
-| `AG-DOC-005` | `CRITICAL` | `docker-compose` servislerinde `privileged: true` yetkisinin açılması. |
-| `AG-DOC-006` | `HIGH` | Host ağ modu, `/var/run/docker.sock` bağlanması veya tehlikeli `cap_add` (`SYS_ADMIN`, `ALL`) kullanımı. |
+| `AG-DOC-001` | `MEDIUM` | `FROM` satırında sürümü sabitlenmemiş veya `:latest` etiketli imaj kullanımı (`scratch` hariç). |
+| `AG-DOC-002` | `MEDIUM` | Son derleme aşamasında `USER` tanımlanmaması veya `root` kullanıcısıyla çalışılması. |
+| `AG-DOC-003` | `HIGH` | `ENV` veya `ARG` satırlarına sabit yazılmış gizli bilgiler. |
+| `AG-DOC-004` | `LOW` | Dışarıya açılmış `22` veya `2375` gibi hassas yönetim portları. |
+| `AG-DOC-005` | `CRITICAL` | `docker-compose` içinde `privileged: true` (tam yetkili konteyner) kullanımı. |
+| `AG-DOC-006` | `HIGH` | `network_mode: host`, `/var/run/docker.sock` bağlantısı veya aşırı yetkili `cap_add` (`SYS_ADMIN`, `ALL`) ayarları. |
 
 ### 4. Dosya İzinleri (`permissions`)
+Unix/Linux/macOS sistemlerindeki dosya izinlerini kontrol eder *(Windows üzerinde yanlış uyarı üretmemek için güvenle atlanır)*.
 
-*(Unix/Linux/macOS sistemlerde çalıştırılır; POSIX izin bitlerinin geçerli olmadığı Windows ortamında yanlış pozitif üretmemek için güvenle atlanır.)*
-
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-PRM-001` | `CRITICAL` | Grup veya diğer kullanıcılara açık özel anahtar dosyaları (`*.pem`, `*.key`, `id_rsa`, `id_ed25519`). |
-| `AG-PRM-002` | `HIGH` | Herkes tarafından okunabilir veya yazılabilir hassas yapılandırma dosyaları (`.env*`, `*secret*`, `*credentials*`). |
-| `AG-PRM-003` | `HIGH` | Proje ağacında herkese yazma izni (`0002`) verilmiş dosyalar. |
-| `AG-PRM-004` | `LOW` | Betik olmayan kaynak veya veri dosyalarında (`.go`, `.json`, `.yaml`, `.md`, `.sql`, `.env`) gereksiz çalıştırma izni. |
+| `AG-PRM-001` | `CRITICAL` | Diğer kullanıcıların erişimine açık özel anahtar dosyaları (`*.pem`, `*.key`, `id_rsa`, `id_ed25519`). |
+| `AG-PRM-002` | `HIGH` | Herkes tarafından okunabilen veya yazılabilen hassas dosyalar (`.env*`, `*secret*`, `*credentials*`). |
+| `AG-PRM-003` | `HIGH` | Herkesin değiştirme iznine sahip olduğu (`world-writable`) dosyalar. |
+| `AG-PRM-004` | `LOW` | Kaynak kod veya ayar dosyalarına (`.go`, `.json`, `.yaml`, `.md`, `.sql`, `.env`) verilmiş gereksiz çalıştırma izni. |
 
 ### 5. Yapılandırma Güvenliği (`configuration`)
+Geliştirme sırasında unutulmuş güvensiz uygulama ayarlarını bulur.
 
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-CFG-001` | `HIGH` | TLS sertifika doğrulamasının kapatılması (`InsecureSkipVerify: true`, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`, `sslmode=disable`). |
-| `AG-CFG-002` | `MEDIUM` | Hata ayıklama (debug) modunun veya detaylı yığın izi (stack trace) ifşasının açık bırakılması (`DEBUG=true`, `APP_DEBUG=true`). |
-| `AG-CFG-003` | `MEDIUM` | Kimlik bilgileriyle birlikte kullanılan aşırı izin verici (`*`) CORS politikaları. |
-| `AG-CFG-004` | `HIGH` | Yapılandırma dosyalarında unutulmuş varsayılan kullanıcı/şifre bilgileri (`admin:admin`, `root:root`, `postgres:postgres`). |
+| `AG-CFG-001` | `HIGH` | Kapatılmış TLS/SSL doğrulaması (`InsecureSkipVerify: true`, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`, `sslmode=disable`). |
+| `AG-CFG-002` | `MEDIUM` | Açık unutulmuş debug ayarları (`DEBUG=true`, `APP_DEBUG=true`). |
+| `AG-CFG-003` | `MEDIUM` | Gereğinden geniş (`*`) CORS erişim izinleri. |
+| `AG-CFG-004` | `HIGH` | Değiştirilmemiş varsayılan kullanıcı ve şifreler (`admin:admin`, `root:root`, `postgres:postgres`). |
 
-### 6. Bağımlılık Yapılandırması (`dependencies`)
+### 6. Bağımlılık Kontrolleri (`dependencies`)
+Go, Node.js ve Python bağımlılık dosyalarını paket listenizi internete göndermeden yerel olarak inceler.
 
-*(Çevrimdışı manifest yapılandırma denetimi — MVP sürümünde harici CVE ağ sorgusu yapılmaz.)*
-
-| Kural Kodu | Seviye | Açıklama |
+| Kural | Seviye | Neyi Tespit Eder? |
 | :--- | :--- | :--- |
-| `AG-DEP-001` | `MEDIUM` | `go.mod` içerisinde unutulmuş yerel dosya yolu (`../`, `./`) gösteren `replace` tanımları. |
-| `AG-DEP-002` | `HIGH` | `package.json` içerisinde joker (`*`, `latest`) veya güvensiz (`http://`, `git://`) bağımlılık tanımları. |
-| `AG-DEP-003` | `LOW` | `requirements.txt` veya `pyproject.toml` içinde sürümü sabitlenmemiş paketler. |
-| `AG-DEP-004` | `LOW` | Eksik kilit dosyası (`go.sum`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`). |
+| `AG-DEP-001` | `MEDIUM` | `go.mod` içinde unutulmuş yerel klasör (`../`, `./`) `replace` yönlendirmeleri. |
+| `AG-DEP-002` | `HIGH` | `package.json` içinde sabitlenmemiş (`*`, `latest`) veya şifresiz (`http://`, `git://`) paket adresleri. |
+| `AG-DEP-003` | `LOW` | `requirements.txt` veya `pyproject.toml` içinde sürümü belirtilmemiş paketler. |
+| `AG-DEP-004` | `LOW` | Eksik kilit dosyaları (`go.sum`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`). |
 
-## 🤖 Yapay Zekâ Kodlama Ajanlarıyla Entegrasyon
+---
 
-AlafGadget; **Antigravity (`agy`)**, **Claude Code**, **Cursor**, **Windsurf** ve **GitHub Copilot** gibi yapay zekâ kodlama asistanları için bağımsız bir doğrulama kapısı olarak tasarlanmıştır.
+## 🤖 AI Kodlama Ajanlarıyla Kullanım
 
-Projenizdeki `AGENTS.md` (veya `.cursorrules` / `CLAUDE.md`) dosyasına aşağıdaki kuralları ekleyebilirsiniz:
+AI kodlama araçları hızlıca çalışan kod üretir ancak güvenlik detaylarını gözden kaçırabilir. Projenizdeki `AGENTS.md` (veya `CLAUDE.md` / `.cursorrules`) dosyasına şu kuralları ekleyerek AI asistanınızın commit atmadan önce kendi kodunu denetlemesini sağlayabilirsiniz:
 
 ```markdown
-## AlafGadget Doğrulama Kapısı
+## AlafGadget Güvenlik Kontrolü
 
-Git commit oluşturmadan veya değişiklikleri push etmeden önce:
+`git commit` veya `git push` işleminden önce:
 
 1. `alafgadget scan . --format json` komutunu çalıştır.
-2. `status`, `summary`, `findings` ve `errors` alanlarını incele.
-3. En az bir `CRITICAL` veya `HIGH` bulgu varsa (Çıkış Kodu `1`), işlemi DERHAL DURDUR.
-4. Bulguları kullanıcıya açıkça raporla ve nasıl ilerlenmesi gerektiğini sor.
-5. `UNKNOWN` durumundaki kontrolleri veya `errors` kayıtlarını asla temiz sonuç olarak kabul etme.
-6. Kullanıcının açık onayı olmadan bulguları susturmak amacıyla dosyaları değiştirme.
+2. `status`, `summary`, `findings` ve `errors` alanlarını kontrol et.
+3. En az bir `CRITICAL` veya `HIGH` bulgu varsa (Çıkış Kodu `1`), işlemi DURDUR ve commit atma.
+4. Tespit edilen riskleri kullanıcıya açıkla ve nasıl devam edileceğini sor.
+5. `UNKNOWN` durumundaki kontrolleri veya `errors` kayıtlarını temiz sonuç sayma.
 ```
 
-## 📄 JSON Çıktı Şeması
+---
 
-```json
-{
-  "tool": "alafgadget",
-  "version": "0.1.0",
-  "project": "payment-service",
-  "status": "FAIL",
-  "min_severity": "info",
-  "duration_ms": 38,
-  "summary": {
-    "files_scanned": 142,
-    "checks_executed": 6,
-    "checks_passed": 4,
-    "checks_failed": 2,
-    "checks_unknown": 0,
-    "critical": 0,
-    "high": 2,
-    "medium": 0,
-    "low": 0,
-    "info": 0,
-    "total_findings": 2,
-    "filtered_out": 0,
-    "error_count": 0
-  },
-  "checks": [
-    { "id": "secrets", "status": "FAIL" },
-    { "id": "sql", "status": "FAIL" },
-    { "id": "docker", "status": "PASS" },
-    { "id": "permissions", "status": "PASS" },
-    { "id": "configuration", "status": "PASS" },
-    { "id": "dependencies", "status": "PASS" }
-  ],
-  "findings": [
-    {
-      "check_id": "secrets",
-      "rule_id": "AG-SEC-002",
-      "severity": "high",
-      "file": "internal/config/settings.go",
-      "line": 24,
-      "column": 12,
-      "title": "Potential exposed API key",
-      "description": "A known API key token pattern was detected in source code.",
-      "evidence": "apiKey := \"sk_live_[REDACTED]\""
-    }
-  ],
-  "errors": []
-}
-```
-
-## 🏗️ Mimari ve Katkıda Bulunma
-
-AlafGadget, sıkı bağımlılık disiplinine sahip temiz bir modüler monolit mimarisi izler (öncelik Go standart kütüphanesindedir; yalnızca YAML/TOML/`go.mod` ayrıştırma ve Lipgloss terminal arayüzü için rüştünü kanıtlamış minimal paketler kullanılır):
-
-```text
-cmd/alafgadget/     # Minimal CLI giriş noktası
-internal/
-  ├── app/          # Uçtan uca çalışma akışı ve çıkış kodu yönetimi
-  ├── cli/          # Konum bağımsız argüman ayrıştırıcı sarmalayıcı
-  ├── ui/           # Lipgloss TrueColor logo, tema ve TTY durum göstergesi
-  ├── scanner/      # Akış tabanlı dosya okuyucu, binary tespiti ve symlink koruması
-  ├── project/      # Çoklu teknoloji yığını tespiti
-  ├── engine/       # Kontrol kayıt sistemi, panik izolasyonu ve deterministik sıralama
-  ├── checks/       # Bağımsız kontrol modülleri ve merkezi maskeleme (redaction)
-  └── report/       # Önem derecesi filtreleme, görsel terminal ve JSON raporlayıcıları
-testdata/           # İzole pozitif, negatif ve sınır durumu (edge-case) test verileri
-```
-
-### Kalite Kontrollerini Çalıştırma
-
-Her kontrol modülü; pozitif, negatif, maskeleme, determinizm ve hata yönetimi senaryolarını kapsayan Test Odaklı Geliştirme (TDD) testlerine sahip olmalıdır:
+## 🧪 Geliştirme ve Testler
 
 ```bash
 gofmt -l .
@@ -305,13 +250,11 @@ go test -race ./...
 ./alafgadget scan . --exclude testdata
 ```
 
-## 🗺️ Yol Haritası
+---
 
-* [x] Deterministik yerel denetim motoru ve 6 çekirdek güvenlik kontrolü (`v0.1.0`)
-* [ ] İsteğe bağlı Git `pre-commit` / `pre-push` kancası (hook) kurucusu
-* [ ] Değişiklik odaklı hızlı tarama (`--changed` ile Git çalışma ağacı analizi)
-* [ ] Davranışsal Test Eksikliği Analizi katmanı (test edilmemiş kritik modül senaryolarının tespiti)
+## ⚖️ Açık Kaynak ve Lisans
 
-## 📜 Lisans
-
-[MIT Lisansı](LICENSE) altında yayımlanmıştır.
+> **AlafGadget**, **[AlafForge](https://alafforge.com)** geliştirici ekosisteminin ([gadget.alafforge.com](https://gadget.alafforge.com)) özgür ve açık kaynaklı bir parçasıdır. Kişisel veya ticari projelerinizde özgürce kullanabilir, inceleyebilir, çatallayabilir (fork) ve geliştirebilirsiniz.
+>
+> 📄 Kullanım hakları ve koşullar için **[MIT Lisansı (`LICENSE`)](./LICENSE)** dosyasına göz atabilirsiniz.  
+> *Telif Hakkı © 2026 [Metin Taşçı (`@mtntasci`)](https://github.com/mtntasci) · [X / Twitter](https://x.com/mtntasci)*
