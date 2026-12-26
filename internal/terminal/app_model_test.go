@@ -120,3 +120,58 @@ func TestAppModelKeyTransitions(t *testing.T) {
 		t.Fatalf("expected quitting=true and tea.Quit on 'exit'")
 	}
 }
+
+func TestAppModelProgressiveRevealAndCriticalBlink(t *testing.T) {
+	m := NewAppModel(AppConfig{
+		Version: "0.1.0",
+		WorkDir: t.TempDir(),
+		Stdout:  io.Discard,
+		NoColor: true,
+	})
+
+	// Deliver a multi-section critical scan result.
+	next, cmd := m.Update(cmdDoneMsg{
+		rawLine: "scan",
+		out: commands.OutputBlock{
+			Title:       "Scan Report",
+			Body:        "PANEL1\n\nPANEL2\n\nPANEL3",
+			Sections:    []string{"PANEL1", "PANEL2", "PANEL3"},
+			HasCritical: true,
+			StatusText:  "Scan complete",
+		},
+	})
+	m = next.(AppModel)
+
+	if cmd == nil {
+		t.Fatalf("expected tick commands for progressive reveal and critical blink")
+	}
+	if !m.hasCritical || !m.blinkOn {
+		t.Fatalf("expected hasCritical=true and blinkOn=true")
+	}
+	if !strings.Contains(m.View(), "! CRITICAL") {
+		t.Errorf("expected blinking '! CRITICAL' indicator in View")
+	}
+	if len(m.pendingSections) != 2 {
+		t.Fatalf("expected 2 pending sections after showing 1/3, got %d", len(m.pendingSections))
+	}
+
+	// Toggle blink tick.
+	next, _ = m.Update(blinkTickMsg{})
+	m = next.(AppModel)
+	if m.blinkOn {
+		t.Errorf("expected blinkOn to toggle to false on blinkTickMsg")
+	}
+
+	// Reveal remaining sections one by one.
+	next, _ = m.Update(revealNextSectionMsg{})
+	m = next.(AppModel)
+	if len(m.pendingSections) != 1 || !strings.Contains(m.output.content, "PANEL2") {
+		t.Errorf("expected PANEL2 revealed with 1 section remaining")
+	}
+
+	next, _ = m.Update(revealNextSectionMsg{})
+	m = next.(AppModel)
+	if len(m.pendingSections) != 0 || !strings.Contains(m.output.content, "PANEL3") {
+		t.Errorf("expected PANEL3 revealed with 0 sections remaining")
+	}
+}

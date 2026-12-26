@@ -83,22 +83,22 @@ func NewTheme(w io.Writer, colorEnabled bool) Theme {
 		Renderer:     r,
 		Muted:        style().Foreground(lipgloss.Color("#8B949E")),
 		Bold:         style().Bold(true),
-		Accent:       style().Foreground(lipgloss.Color("#00E5FF")).Bold(true),
+		Accent:       style().Foreground(lipgloss.Color("#FF3B5C")).Bold(true),
 		TreeBranch:   style().Foreground(lipgloss.Color("#586069")),
 
 		PassBadge:    style().Bold(true).Foreground(lipgloss.Color("#22C55E")),
-		FailBadge:    style().Bold(true).Foreground(lipgloss.Color("#EF4444")),
+		FailBadge:    style().Bold(true).Foreground(lipgloss.Color("#FF3B5C")),
 		UnknownBadge: style().Bold(true).Foreground(lipgloss.Color("#EAB308")),
 
 		CriticalBadge: style().Bold(true).Foreground(lipgloss.Color("#FF3B5C")),
 		HighBadge:     style().Bold(true).Foreground(lipgloss.Color("#F97316")),
 		MediumBadge:   style().Bold(true).Foreground(lipgloss.Color("#EAB308")),
-		LowBadge:      style().Bold(true).Foreground(lipgloss.Color("#38BDF8")),
+		LowBadge:      style().Bold(true).Foreground(lipgloss.Color("#C084FC")),
 		InfoBadge:     style().Bold(true).Foreground(lipgloss.Color("#94A3B8")),
 
 		ContextBox: style().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(lipgloss.Color("#00E5FF")).
+			BorderForeground(lipgloss.Color("#8B5CF6")).
 			Padding(0, 2).
 			Width(74),
 		PassBox: style().
@@ -108,7 +108,7 @@ func NewTheme(w io.Writer, colorEnabled bool) Theme {
 			Width(74),
 		BlockBox: style().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(lipgloss.Color("#EF4444")).
+			BorderForeground(lipgloss.Color("#FF3B5C")).
 			Padding(0, 2).
 			Width(74),
 		WarnBox: style().

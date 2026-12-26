@@ -182,9 +182,11 @@ func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBl
 
 	status := fmt.Sprintf("Scan complete: %d finding(s) in %dms", rep.Summary.TotalFindings, rep.DurationMS)
 	return OutputBlock{
-		Title:      "Scan Report",
-		Body:       strings.Join(sections, "\n\n"),
-		StatusText: status,
+		Title:       "Scan Report",
+		Body:        strings.Join(sections, "\n\n"),
+		Sections:    sections,
+		HasCritical: rep.Summary.Critical > 0,
+		StatusText:  status,
 	}, nil
 }
 

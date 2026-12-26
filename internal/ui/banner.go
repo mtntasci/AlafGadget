@@ -12,10 +12,10 @@ var bannerLines = []string{
 	"   █▀█ █▄▄ █▀█ █▀░ █▄█ █▀█ █▄▀ █▄█ ██▄ ░█░",
 }
 
-// RGB endpoints for the Cyber Blue (#00E5FF) -> Electric Purple (#7B61FF) gradient.
+// RGB endpoints for the Crimson Red (#FF3B5C) -> Electric Purple (#8B5CF6) gradient.
 const (
-	gradStartR, gradStartG, gradStartB = 0x00, 0xE5, 0xFF
-	gradEndR, gradEndG, gradEndB       = 0x7B, 0x61, 0xFF
+	gradStartR, gradStartG, gradStartB = 0xFF, 0x3B, 0x5C
+	gradEndR, gradEndG, gradEndB       = 0x8B, 0x5C, 0xF6
 )
 
 // RenderBanner renders the ALAFGADGET block logo with an optional TrueColor horizontal gradient

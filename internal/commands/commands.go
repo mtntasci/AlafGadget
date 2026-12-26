@@ -22,11 +22,14 @@ const (
 )
 
 // OutputBlock represents the rendered result of executing an interactive command.
+// When Sections contains multiple panels, the TUI can reveal them progressively.
 type OutputBlock struct {
-	Title      string
-	Body       string
-	Action     Action
-	StatusText string
+	Title       string
+	Body        string
+	Sections    []string
+	HasCritical bool
+	Action      Action
+	StatusText  string
 }
 
 // Env provides runtime context and injectable dependencies for command execution.
