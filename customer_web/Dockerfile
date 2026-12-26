@@ -2,7 +2,8 @@ FROM golang:1.23-alpine AS builder
 
 WORKDIR /src
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /alafgadget-web .
+RUN if [ -d /src/customer_web ]; then cd /src/customer_web; fi && \
+    CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /alafgadget-web .
 
 FROM alpine:3.20
 
