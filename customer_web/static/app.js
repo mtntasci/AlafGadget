@@ -3,57 +3,56 @@
 
   var STORAGE_KEY = "alafgadget_lang";
 
- 
-var translations = {
-  en: {
-    "hero.badge": "v0.1.0 · Single Go Binary · Offline-First",
-    "hero.title": "Deterministic Security Checks for Modern Code & AI Agents",
-    "hero.subtitle": "Code that compiles isn't necessarily safe to run in production. AlafGadget scans your repository locally using strict rules and AST analysis before you commit or deploy. No source code leaves your machine, and no telemetry is collected.",
-    "hero.copy": "Copy",
-    "hero.copied": "Copied!",
-    "hero.githubCta": "View on GitHub",
-    "hero.trust": "100% Local · Deterministic · Zero Telemetry · MIT License",
-    "caps.heading": "Six Core Checks. No Cloud Dependencies.",
-    "caps.subheading": "Each check runs locally in an isolated stage, with redacted evidence and deterministic exit codes.",
-    "caps.c1.title": "Secrets Detection",
-    "caps.c1.desc": "Detects private keys, API tokens, passwords embedded in connection strings, and exposed .env files, automatically masking sensitive evidence with [REDACTED].",
-    "caps.c2.title": "Hybrid SQL Injection Detection",
-    "caps.c2.desc": "Combines Go AST analysis of database/sql calls with regex-based heuristics for JavaScript, TypeScript, Python, PHP, and Ruby.",
-    "caps.c3.title": "Docker & Compose Security",
-    "caps.c3.desc": "Detects unpinned :latest images, root users in final build stages, secrets baked into ENV/ARG instructions, privileged containers, host networking, and docker.sock mounts.",
-    "caps.c4.title": "File Permissions",
-    "caps.c4.desc": "Audits POSIX file permissions on Unix systems to detect exposed private keys, world-readable secret files, world-writable files, and unnecessary executable permissions.",
-    "caps.c5.title": "Configuration Security",
-    "caps.c5.desc": "Detects disabled TLS verification, enabled debug flags, overly permissive wildcard CORS policies, and default credentials.",
-    "caps.c6.title": "Dependency & AI Agent Safeguards",
-    "caps.c6.desc": "Checks Go, Node.js, and Python dependency manifests. Helps prevent AI coding agents from committing unsafe changes through structured --format json output and deterministic exit codes.",
-    "footer.quote": "🤖 This project was developed with the help of Artificial Intelligence. As the legendary Turkish artist Orhan Gencebay says in his famous song: 'Hatasız kul olmaz, hatamla sev beni' ('No one is without faults; love me despite mine'). Neither humans nor AI can write flawless code. That's exactly why AlafGadget exists."
-  },
-  tr: {
-    "hero.badge": "v0.1.0 · Tek Go Çalıştırılabilir Dosyası · Çevrimdışı Öncelikli",
-    "hero.title": "Modern Yazılım Projeleri ve AI Ajanları için Deterministik Güvenlik Kontrolleri",
-    "hero.subtitle": "Kodun derlenmesi, canlı ortamda güvenle çalışacağı anlamına gelmez. AlafGadget, commit veya yayına alma öncesinde kod deponuzu belirlenmiş kurallar ve AST analiziyle yerel olarak tarar. Kaynak kodunuz bilgisayarınızın dışına çıkmaz, telemetri toplanmaz.",
-    "hero.copy": "Kopyala",
-    "hero.copied": "Kopyalandı!",
-    "hero.githubCta": "GitHub'da Görüntüle",
-    "hero.trust": "%100 Yerel · Deterministik · Sıfır Telemetri · MIT Lisansı",
-    "caps.heading": "Altı Temel Kontrol. Bulut Bağımlılığı Yok.",
-    "caps.subheading": "Her kontrol, hassas bilgiler maskelenerek ve deterministik çıkış kodları üretilerek birbirinden yalıtılmış aşamalarda yerel olarak çalışır.",
-    "caps.c1.title": "Gizli Bilgi Tespiti",
-    "caps.c1.desc": "Özel anahtarları, API token'larını, bağlantı adreslerine gömülmüş parolaları ve dışarıda kalmış .env dosyalarını tespit eder. Hassas kanıtları otomatik olarak [REDACTED] ile maskeler.",
-    "caps.c2.title": "Hibrit SQL Enjeksiyonu Tespiti",
-    "caps.c2.desc": "Go'daki database/sql çağrıları için AST analizini; JavaScript, TypeScript, Python, PHP ve Ruby için düzenli ifade tabanlı analizle birleştirir.",
-    "caps.c3.title": "Docker ve Compose Güvenliği",
-    "caps.c3.desc": "Sürümü sabitlenmemiş :latest imajlarını, son derleme aşamasında root kullanıcı kullanımını, ENV/ARG talimatlarına gömülmüş gizli bilgileri, ayrıcalıklı konteynerleri, host ağını ve docker.sock bağlamalarını tespit eder.",
-    "caps.c4.title": "Dosya İzinleri",
-    "caps.c4.desc": "Unix sistemlerinde POSIX dosya izinlerini denetleyerek erişime açık özel anahtarları, herkes tarafından okunabilen gizli bilgi dosyalarını, herkes tarafından yazılabilen dosyaları ve gereksiz çalıştırma izinlerini tespit eder.",
-    "caps.c5.title": "Yapılandırma Güvenliği",
-    "caps.c5.desc": "Devre dışı bırakılmış TLS doğrulamasını, etkin debug ayarlarını, gereğinden geniş wildcard CORS politikalarını ve varsayılan erişim bilgilerini tespit eder.",
-    "caps.c6.title": "Bağımlılık ve AI Ajanı Güvenliği",
-    "caps.c6.desc": "Go, Node.js ve Python bağımlılık dosyalarını denetler. Yapılandırılmış --format json çıktısı ve deterministik çıkış kodlarıyla AI kodlama ajanlarının riskli değişiklikleri commit etmesini önlemeye yardımcı olur.",
-    "footer.quote": "🤖 Bu proje, yapay zekâ desteğiyle geliştirilmiştir. Usta sanatçımız Orhan Gencebay'ın meşhur eserinde söylediği gibi: 'Hatasız kul olmaz, hatamla sev beni.' Ne insan ne de yapay zekâ hatasız kod yazabilir. AlafGadget tam da bu nedenle var."
-  }
-};
+  var translations = {
+    en: {
+      "hero.badge": "v0.1.0 · Single Go Binary · Works Offline",
+      "hero.title": "Find Security Risks in Your Projects Before They Become Problems",
+      "hero.subtitle": "AlafGadget checks your projects for security risks before you commit or deploy. It runs entirely on your computer, without connecting to a server or AI service. Your source code never leaves your machine.",
+      "hero.copy": "Copy",
+      "hero.copied": "Copied!",
+      "hero.githubCta": "View on GitHub",
+      "hero.trust": "100% Local · No AI Required · No Server Connection · MIT License",
+      "caps.heading": "Six Essential Checks. No Cloud. No AI.",
+      "caps.subheading": "Every check runs directly on your computer. Sensitive information is masked, and results are available without an internet connection.",
+      "caps.c1.title": "Secrets Detection",
+      "caps.c1.desc": "Finds private keys, API tokens, passwords embedded in connection strings, and exposed .env files. Sensitive information is automatically masked with [REDACTED].",
+      "caps.c2.title": "SQL Injection Detection",
+      "caps.c2.desc": "Checks Go database/sql calls using AST analysis and scans JavaScript, TypeScript, Python, PHP, and Ruby code for potential SQL injection risks.",
+      "caps.c3.title": "Docker & Compose Security",
+      "caps.c3.desc": "Finds unpinned :latest images, root users in final build stages, secrets in ENV/ARG instructions, privileged containers, host networking, and docker.sock mounts.",
+      "caps.c4.title": "File Permissions",
+      "caps.c4.desc": "Checks file permissions on Unix systems to find exposed private keys, publicly readable sensitive files, files writable by everyone, and unnecessary executable permissions.",
+      "caps.c5.title": "Configuration Security",
+      "caps.c5.desc": "Finds disabled TLS verification, enabled debug settings, overly permissive wildcard CORS policies, and default credentials.",
+      "caps.c6.title": "Dependency & AI Agent Checks",
+      "caps.c6.desc": "Checks Go, Node.js, and Python dependency files. Provides JSON reports and exit codes that AI coding agents can use to identify risks before committing changes.",
+      "footer.quote": "🤖 This project was proudly developed using Artificial Intelligence. As the legendary Turkish artist Orhan Gencebay says in his famous song: 'Hatasız kul olmaz, hatamla sev beni' ('No one is without faults; love me despite mine'). Neither humans nor AI can write flawless code. That's exactly why AlafGadget exists."
+    },
+    tr: {
+      "hero.badge": "v0.1.0 · Tek Go Dosyası · Çevrimdışı Çalışır",
+      "hero.title": "Projelerinizdeki Güvenlik Risklerini Önceden Tespit Edin.",
+      "hero.subtitle": "AlafGadget, commit etmeden veya yayına almadan önce projelerinizi güvenlik risklerine karşı kontrol eder. Tamamen kendi bilgisayarınızda çalışır. Sunucuya bağlanmaz, yapay zekâ kullanmaz ve kaynak kodlarınızı hiçbir yere göndermez.",
+      "hero.copy": "Kopyala",
+      "hero.copied": "Kopyalandı!",
+      "hero.githubCta": "GitHub'da Görüntüle",
+      "hero.trust": "%100 Yerel · Yapay Zekâ Gerektirmez · Sunucu Bağlantısı Yok · MIT Lisansı",
+      "caps.heading": "Altı Temel Kontrol. Bulut Yok. Yapay Zekâ Yok.",
+      "caps.subheading": "Bütün kontroller doğrudan bilgisayarınızda çalışır. Hassas bilgiler maskelenir. İnternet bağlantısı olmadan da sonuç alabilirsiniz.",
+      "caps.c1.title": "Gizli Bilgi Tespiti",
+      "caps.c1.desc": "Özel anahtarları, API token'larını, bağlantı adreslerine gömülmüş parolaları ve açıkta kalmış .env dosyalarını tespit eder. Hassas bilgileri otomatik olarak [REDACTED] ile maskeler.",
+      "caps.c2.title": "SQL Enjeksiyonu Tespiti",
+      "caps.c2.desc": "Go'daki database/sql çağrılarını AST analiziyle kontrol eder. JavaScript, TypeScript, Python, PHP ve Ruby kodlarında olası SQL enjeksiyonu risklerini tarar.",
+      "caps.c3.title": "Docker ve Compose Güvenliği",
+      "caps.c3.desc": "Sürümü sabitlenmemiş :latest imajlarını, son derleme aşamasında root kullanıcı kullanımını, ENV/ARG talimatlarına gömülmüş gizli bilgileri, ayrıcalıklı konteynerleri, host ağını ve docker.sock bağlantılarını tespit eder.",
+      "caps.c4.title": "Dosya İzinleri",
+      "caps.c4.desc": "Unix sistemlerindeki dosya izinlerini kontrol ederek erişime açık özel anahtarları, herkes tarafından okunabilen hassas dosyaları, herkesin değiştirebildiği dosyaları ve gereksiz çalıştırma izinlerini tespit eder.",
+      "caps.c5.title": "Yapılandırma Güvenliği",
+      "caps.c5.desc": "Devre dışı bırakılmış TLS doğrulamasını, açık debug ayarlarını, gereğinden geniş CORS izinlerini ve varsayılan erişim bilgilerini tespit eder.",
+      "caps.c6.title": "Bağımlılık ve AI Ajanı Kontrolleri",
+      "caps.c6.desc": "Go, Node.js ve Python bağımlılık dosyalarını kontrol eder. AI kodlama ajanlarının değişiklikleri commit etmeden önce riskleri görebilmesi için JSON raporları ve çıkış kodları sunar.",
+      "footer.quote": "🤖 Bu proje yapay zekâ ile gururla geliştirilmiştir. Usta sanatçımız Orhan Gencebay'ın meşhur eserinde söylediği gibi: 'Hatasız kul olmaz, hatamla sev beni.' Ne insan ne de yapay zekâ hatasız kod yazabilir. AlafGadget tam da bu nedenle var."
+    }
+  };
 
   var currentLang = "en";
   var copyTimer = null;
