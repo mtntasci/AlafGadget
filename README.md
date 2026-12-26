@@ -257,6 +257,8 @@ Before creating a Git commit or pushing changes:
 
 ## 🏗️ Architecture & Contributing
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, design rules, known limitations, and a step-by-step guide to adding new check modules.
+
 AlafGadget follows a clean modular monolith layout with strict dependency discipline (`stdlib` first, plus battle-tested parsers for YAML/TOML/`go.mod` and Lipgloss for terminal rendering):
 
 ```text
