@@ -35,7 +35,9 @@ func (c *ScanCommand) Name() string { return "scan" }
 func (c *ScanCommand) Description() string {
 	return "Run security scan with findings, advisories, and metrics"
 }
-func (c *ScanCommand) Usage() string { return "scan [path] [--severity <level>] [--exclude <pattern>]" }
+func (c *ScanCommand) Usage() string {
+	return "scan [path] [--severity <level>] [--exclude <pattern>] [-o <file.json>]"
+}
 
 func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBlock, error) {
 	cliArgs := append([]string{"scan"}, args...)
@@ -139,6 +141,12 @@ func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBl
 		sections = append(sections, ctxBox.Render(strings.Join(advLines, "\n")))
 	}
 
+	if cfg.OutputPath != "" {
+		if err := report.WriteJSONFile(cfg.OutputPath, rep); err != nil {
+			return OutputBlock{}, err
+		}
+	}
+
 	// Panel 3: Scan Performance.
 	var memStats runtime.MemStats
 	runtime.ReadMemStats(&memStats)
@@ -158,14 +166,22 @@ func (c *ScanCommand) Run(ctx context.Context, args []string, env Env) (OutputBl
 			memMB,
 		),
 	}
+	if cfg.OutputPath != "" {
+		perfLines = append(perfLines, "Exported JSON: "+cfg.OutputPath)
+	}
 	sections = append(sections, ctxBox.Render(strings.Join(perfLines, "\n")))
 
 	status := fmt.Sprintf("Scan complete: %d finding(s) in %dms", rep.Summary.TotalFindings, rep.DurationMS)
+	if cfg.OutputPath != "" {
+		status += " · JSON saved to " + cfg.OutputPath
+	}
+	repCopy := rep
 	return OutputBlock{
 		Title:       "Scan Report",
 		Body:        strings.Join(sections, "\n\n"),
 		Sections:    sections,
 		HasCritical: rep.Summary.Critical > 0,
+		Report:      &repCopy,
 		StatusText:  status,
 	}, nil
 }

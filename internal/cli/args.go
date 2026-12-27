@@ -32,6 +32,7 @@ type Config struct {
 	Command     Command
 	TargetPath  string
 	Format      Format
+	OutputPath  string
 	MinSeverity model.Severity
 	NoColor     bool
 	Excludes    []string
@@ -58,6 +59,10 @@ func (s *sliceFlag) Set(val string) error {
 var valueFlags = map[string]bool{
 	"-format":    true,
 	"--format":   true,
+	"-output":    true,
+	"--output":   true,
+	"-o":         true,
+	"--o":        true,
 	"-severity":  true,
 	"--severity": true,
 	"-exclude":   true,
@@ -97,12 +102,15 @@ func parseScanArgs(raw []string) (Config, error) {
 
 	var (
 		formatStr   string
+		outputPath  string
 		severityStr string
 		noColor     bool
 		excludes    sliceFlag
 	)
 
 	fs.StringVar(&formatStr, "format", string(FormatText), "output format (text|json)")
+	fs.StringVar(&outputPath, "output", "", "export scan report as JSON to file")
+	fs.StringVar(&outputPath, "o", "", "export scan report as JSON to file (shorthand)")
 	fs.StringVar(&severityStr, "severity", string(model.SeverityInfo), "minimum severity (critical|high|medium|low|info)")
 	fs.BoolVar(&noColor, "no-color", false, "disable ANSI colors")
 	fs.Var(&excludes, "exclude", "exclude path or glob pattern (repeatable or comma-separated)")
@@ -140,6 +148,7 @@ func parseScanArgs(raw []string) (Config, error) {
 		Command:     CmdScan,
 		TargetPath:  target,
 		Format:      format,
+		OutputPath:  strings.TrimSpace(outputPath),
 		MinSeverity: minSev,
 		NoColor:     noColor,
 		Excludes:    []string(excludes),

@@ -13,6 +13,7 @@ import (
 	"github.com/mtntasci/AlafGadget/internal/advisories"
 	"github.com/mtntasci/AlafGadget/internal/commands"
 	"github.com/mtntasci/AlafGadget/internal/project"
+	"github.com/mtntasci/AlafGadget/internal/report"
 	"github.com/mtntasci/AlafGadget/internal/scanner"
 	"github.com/mtntasci/AlafGadget/internal/system"
 )
@@ -84,6 +85,9 @@ type AppModel struct {
 	// Blinking red exclamation state when a CRITICAL finding is detected.
 	hasCritical bool
 	blinkOn     bool
+
+	// Cached report from the latest scan for the `export` command.
+	lastReport *report.Report
 }
 
 // NewAppModel constructs an initialized AppModel ready for tea.NewProgram or unit tests.
@@ -253,6 +257,10 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		default:
 			var cmds []tea.Cmd
 
+			if msg.out.Report != nil {
+				m.lastReport = msg.out.Report
+			}
+
 			// Trigger blinking red exclamation indicator when a CRITICAL finding is present.
 			if msg.out.HasCritical {
 				if !m.hasCritical {
@@ -384,6 +392,7 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				AdvisoriesClient: m.cfg.AdvisoriesClient,
 				CollectSystem:    m.cfg.CollectSystem,
 				Registry:         m.registry,
+				LastReport:       m.lastReport,
 			}
 
 			return m, runCommandAsync(ctx, m.registry, raw, env)

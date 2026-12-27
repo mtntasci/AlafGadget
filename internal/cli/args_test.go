@@ -115,3 +115,21 @@ func TestParseInvalidArgsReturnError(t *testing.T) {
 		}
 	}
 }
+
+func TestParseOutputFlagLongAndShort(t *testing.T) {
+	cfg, err := Parse([]string{"scan", ".", "--output", "reports/out.json"})
+	if err != nil {
+		t.Fatalf("Parse --output failed: %v", err)
+	}
+	if cfg.OutputPath != "reports/out.json" {
+		t.Errorf("OutputPath = %q, want reports/out.json", cfg.OutputPath)
+	}
+
+	cfg, err = Parse([]string{"scan", "-o", "result.json", "./repo"})
+	if err != nil {
+		t.Fatalf("Parse -o failed: %v", err)
+	}
+	if cfg.OutputPath != "result.json" || cfg.TargetPath != "./repo" {
+		t.Errorf("got OutputPath=%q TargetPath=%q, want result.json / ./repo", cfg.OutputPath, cfg.TargetPath)
+	}
+}

@@ -169,6 +169,13 @@ func runScan(cfg cli.Config, stdout, stderr io.Writer) int {
 
 	exitCode := computeExitCode(engRes.Findings)
 
+	if cfg.OutputPath != "" {
+		if err := report.WriteJSONFile(cfg.OutputPath, rep); err != nil {
+			fmt.Fprintf(stderr, "error writing JSON report file: %v\n", err)
+			return ExitError
+		}
+	}
+
 	switch cfg.Format {
 	case cli.FormatJSON:
 		if err := report.WriteJSON(stdout, rep); err != nil {
@@ -180,6 +187,9 @@ func runScan(cfg cli.Config, stdout, stderr io.Writer) int {
 		if err := report.WriteText(stdout, rep, theme, exitCode); err != nil {
 			fmt.Fprintf(stderr, "error writing text report: %v\n", err)
 			return ExitError
+		}
+		if cfg.OutputPath != "" {
+			fmt.Fprintf(stdout, "  JSON report exported to: %s\n", cfg.OutputPath)
 		}
 	}
 

@@ -120,6 +120,10 @@ alafgadget scan ./projem
 # Saf JSON raporu al (AI kodlama ajanları ve CI/CD için)
 alafgadget scan . --format json
 
+# Tarama sonucunu doğrudan JSON dosyasına aktar
+alafgadget scan . --output report.json
+alafgadget scan . -o reports/scan.json
+
 # Yalnızca yüksek ve kritik önemdeki riskleri göster
 alafgadget scan . --severity high
 

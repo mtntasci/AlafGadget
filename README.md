@@ -120,6 +120,10 @@ alafgadget scan ./my-project
 # Output pure JSON (best for AI coding agents and CI/CD)
 alafgadget scan . --format json
 
+# Export scan results directly to a JSON file
+alafgadget scan . --output report.json
+alafgadget scan . -o reports/scan.json
+
 # Show only high and critical findings
 alafgadget scan . --severity high
 

@@ -21,6 +21,7 @@ Usage:
 
 Scan Flags:
   --format <text|json>                       Output format (default: text)
+  -o, --output <file>                        Export scan report as JSON to a file
   --severity <critical|high|medium|low|info> Minimum severity to report (default: info)
   --exclude <pattern>                        Exclude path or glob (repeatable or comma-separated)
   --no-color                                 Disable ANSI colors and terminal spinner

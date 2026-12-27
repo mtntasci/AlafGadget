@@ -19,7 +19,7 @@ type Prompt struct {
 func NewPrompt(theme TUITheme) Prompt {
 	ti := textinput.New()
 	ti.Prompt = theme.PromptPrefix.Render("gadget > ")
-	ti.Placeholder = "Type a command (scan, info, advisories, help, clear, exit)..."
+	ti.Placeholder = "Type a command (scan, export, info, advisories, help, clear, exit)..."
 	ti.Focus()
 	ti.CharLimit = 512
 	ti.Width = 60

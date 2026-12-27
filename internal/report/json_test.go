@@ -3,6 +3,8 @@ package report
 import (
 	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -93,5 +95,34 @@ func TestBuildAndWriteJSONWithSeverityFilter(t *testing.T) {
 	}
 	if decoded.Summary.ErrorCount != 1 || len(decoded.Errors) != 1 {
 		t.Errorf("expected 1 error, got summary=%d len=%d", decoded.Summary.ErrorCount, len(decoded.Errors))
+	}
+}
+
+func TestWriteJSONFileCreatesDirsAndValidJSON(t *testing.T) {
+	outPath := filepath.Join(t.TempDir(), "nested", "scan-report.json")
+	rep := Build(BuildInput{
+		Version:      "0.1.0",
+		Target:       ".",
+		Project:      model.Project{Name: "demo"},
+		MinSeverity:  model.SeverityInfo,
+		Duration:     10 * time.Millisecond,
+		CheckResults: []checks.Result{{CheckID: "secrets", Status: model.StatusPass}},
+	})
+
+	if err := WriteJSONFile(outPath, rep); err != nil {
+		t.Fatalf("WriteJSONFile failed: %v", err)
+	}
+
+	data, err := os.ReadFile(outPath)
+	if err != nil {
+		t.Fatalf("read exported JSON file: %v", err)
+	}
+
+	var decoded Report
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		t.Fatalf("exported file is not valid JSON: %v", err)
+	}
+	if decoded.Project != "demo" || decoded.Status != model.StatusPass {
+		t.Errorf("unexpected decoded report: %+v", decoded)
 	}
 }

@@ -121,6 +121,37 @@ func TestAppDualModeRouting(t *testing.T) {
 	}
 }
 
+func TestAppScanExportsJSONFile(t *testing.T) {
+	vulnDir := t.TempDir()
+	writeFile(t, vulnDir, "db.go",
+		"package vuln\n"+
+			"import \"database/sql\"\n"+
+			"func q(db *sql.DB, id string) { _, _ = db.Query(\"SELECT * FROM users WHERE id = \" + id) }\n",
+	)
+	outFile := filepath.Join(t.TempDir(), "reports", "scan.json")
+
+	var stdout, stderr bytes.Buffer
+	code := RunWithIO([]string{"scan", vulnDir, "--no-color", "-o", outFile}, &stdout, &stderr)
+	if code != ExitBlocked {
+		t.Fatalf("expected ExitBlocked (1), got %d (stderr=%s)", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "JSON report exported to:") {
+		t.Errorf("expected export confirmation in text output, got:\n%s", stdout.String())
+	}
+
+	raw, err := os.ReadFile(outFile)
+	if err != nil {
+		t.Fatalf("read exported JSON file: %v", err)
+	}
+	var decoded report.Report
+	if err := json.Unmarshal(raw, &decoded); err != nil {
+		t.Fatalf("exported JSON invalid: %v", err)
+	}
+	if decoded.Summary.High < 1 || decoded.Status != model.StatusFail {
+		t.Errorf("unexpected exported JSON report: %+v", decoded.Summary)
+	}
+}
+
 func TestAppSelfScanExcludesTestdataAndPasses(t *testing.T) {
 	repoRoot := filepath.Join("..", "..")
 	var stdout, stderr bytes.Buffer

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/mtntasci/AlafGadget/internal/advisories"
+	"github.com/mtntasci/AlafGadget/internal/report"
 	"github.com/mtntasci/AlafGadget/internal/system"
 )
 
@@ -28,6 +29,7 @@ type OutputBlock struct {
 	Body        string
 	Sections    []string
 	HasCritical bool
+	Report      *report.Report
 	Action      Action
 	StatusText  string
 }
@@ -41,6 +43,7 @@ type Env struct {
 	AdvisoriesClient *advisories.Client
 	CollectSystem    func(ctx context.Context, workDir string) system.Snapshot
 	Registry         *Registry
+	LastReport       *report.Report
 }
 
 // Command is implemented by every interactive AlafGadget command.
@@ -69,6 +72,7 @@ func DefaultRegistry() *Registry {
 	r := NewRegistry()
 	r.Register(
 		NewScanCommand(),
+		NewExportCommand(),
 		NewInfoCommand(),
 		NewAdvisoriesCommand(),
 		NewHelpCommand(),

@@ -58,4 +58,21 @@ func TestScanCommandOfflineIncludesFindingsSystemAndPerformance(t *testing.T) {
 	if strings.Contains(out.Body, "Recent Critical Advisories") {
 		t.Errorf("offline scan should silently skip advisories panel")
 	}
+	if out.Report == nil {
+		t.Fatalf("expected out.Report to be populated for subsequent export")
+	}
+
+	// Test interactive `export` command after `scan`.
+	env.LastReport = out.Report
+	exportOut, err := reg.Dispatch(context.Background(), "export out/report.json", env)
+	if err != nil {
+		t.Fatalf("export command failed: %v", err)
+	}
+	if !strings.Contains(exportOut.Body, "JSON Report Exported") {
+		t.Errorf("unexpected export output:\n%s", exportOut.Body)
+	}
+	exportedPath := filepath.Join(dir, "out", "report.json")
+	if _, err := os.Stat(exportedPath); err != nil {
+		t.Fatalf("expected exported JSON file at %s: %v", exportedPath, err)
+	}
 }
