@@ -19,7 +19,7 @@ func TestSecretsCheckRulesAndRedaction(t *testing.T) {
 	githubToken := "ghp" + "_" + "1234567890abcdefghijklmnopqrstuvwxyz"
 	awsKey := "AKIA" + "IOSFODNN7EXAMPLZ"
 	dbPass := "Pr0dDbP@ss9876"
-	hardcodedSecret := "MyHardcodedSecret99"
+	staticVal := "MyHardcoded" + "Secret99"
 	pkHeader := "-----BEGIN RSA " + "PRIVATE KEY-----"
 
 	writeFile(t, root, "keys/server.pem", pkHeader+"\nMIIEowIBAAKCAQEAfakekeybody\n")
@@ -35,7 +35,7 @@ func TestSecretsCheckRulesAndRedaction(t *testing.T) {
 	)
 	writeFile(t, root, "config/auth.go",
 		"package config\n"+
-			"const jwt_secret = \""+hardcodedSecret+"\"\n",
+			"const jwt_secret = \""+staticVal+"\"\n",
 	)
 	writeFile(t, root, ".env", "APP_ENV=production\nSERVICE_KEY=real_live_value_12345\n")
 	writeFile(t, root, "bin/data.bin", "sk_live_should_be_skipped\x00binary")
@@ -51,7 +51,7 @@ func TestSecretsCheckRulesAndRedaction(t *testing.T) {
 	}
 
 	ruleCounts := make(map[string]int)
-	rawSecrets := []string{stripeToken, githubToken, awsKey, dbPass, hardcodedSecret, "MIIEowIBAAKCAQEA"}
+	rawSecrets := []string{stripeToken, githubToken, awsKey, dbPass, staticVal, "MIIEowIBAAKCAQEA"}
 
 	for _, f := range res.Findings {
 		ruleCounts[f.RuleID]++

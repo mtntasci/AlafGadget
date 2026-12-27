@@ -21,17 +21,30 @@ var DefaultExcludedDirs = []string{
 	"tmp",
 }
 
+// DefaultExcludedFiles lists generated AlafGadget report files skipped by default
+// so re-scanning a project never flags evidence inside a previous AlafGadget report.
+var DefaultExcludedFiles = []string{
+	"alafgadget-report.json",
+}
+
 // Filter decides whether a relative path should be excluded from scanning.
 type Filter struct {
 	defaultDirs  map[string]struct{}
+	defaultFiles map[string]struct{}
 	userPatterns []string
 }
 
-// NewFilter creates a Filter combining DefaultExcludedDirs with user-supplied exclude patterns.
+// NewFilter creates a Filter combining DefaultExcludedDirs, DefaultExcludedFiles,
+// and user-supplied exclude patterns.
 func NewFilter(userExcludes []string) *Filter {
 	defaults := make(map[string]struct{}, len(DefaultExcludedDirs))
 	for _, d := range DefaultExcludedDirs {
 		defaults[d] = struct{}{}
+	}
+
+	defaultFiles := make(map[string]struct{}, len(DefaultExcludedFiles))
+	for _, f := range DefaultExcludedFiles {
+		defaultFiles[f] = struct{}{}
 	}
 
 	patterns := make([]string, 0, len(userExcludes))
@@ -44,6 +57,7 @@ func NewFilter(userExcludes []string) *Filter {
 
 	return &Filter{
 		defaultDirs:  defaults,
+		defaultFiles: defaultFiles,
 		userPatterns: patterns,
 	}
 }
@@ -67,6 +81,11 @@ func (f *Filter) ShouldExclude(relPath string, isDir bool) bool {
 	}
 
 	base := path.Base(norm)
+	if !isDir {
+		if _, ok := f.defaultFiles[base]; ok {
+			return true
+		}
+	}
 	for _, pat := range f.userPatterns {
 		if matchUserPattern(pat, norm, base, segments) {
 			return true

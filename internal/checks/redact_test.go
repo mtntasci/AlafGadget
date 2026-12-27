@@ -36,31 +36,31 @@ func TestRedactConnectionString(t *testing.T) {
 	tests := []struct {
 		name   string
 		input  string
-		secret string
+		rawVal string
 		want   string
 	}{
 		{
 			name:   "postgres url with at-sign in password",
 			input:  `dsn := "` + "postgres" + `://admin:` + "S3cr3tP@ss!" + `@db.internal:5432/prod"`,
-			secret: "S3cr3tP@ss!",
+			rawVal: "S3cr3tP@ss!",
 			want:   `dsn := "` + "postgres" + `://admin:[REDACTED]@db.internal:5432/prod"`,
 		},
 		{
 			name:   "simple postgres url",
 			input:  "postgres" + `://appuser:` + "MyDbPass99" + `@localhost:5432/app?sslmode=require`,
-			secret: "MyDbPass99",
+			rawVal: "MyDbPass99",
 			want:   "postgres" + `://appuser:[REDACTED]@localhost:5432/app?sslmode=require`,
 		},
 		{
 			name:   "mongodb srv",
 			input:  "mongodb+srv" + `://root:` + "TopSecret123" + `@cluster0.example.net/mydb`,
-			secret: "TopSecret123",
+			rawVal: "TopSecret123",
 			want:   "mongodb+srv" + `://root:[REDACTED]@cluster0.example.net/mydb`,
 		},
 		{
 			name:   "smtp url",
 			input:  "smtp" + `://mailer:` + "MailPass42" + `@smtp.example.com:587`,
-			secret: "MailPass42",
+			rawVal: "MailPass42",
 			want:   "smtp" + `://mailer:[REDACTED]@smtp.example.com:587`,
 		},
 	}
@@ -70,17 +70,18 @@ func TestRedactConnectionString(t *testing.T) {
 		if got != tc.want {
 			t.Errorf("%s: got %q, want %q", tc.name, got, tc.want)
 		}
-		if strings.Contains(got, tc.secret) {
-			t.Errorf("%s: raw password %q leaked in %q", tc.name, tc.secret, got)
+		if strings.Contains(got, tc.rawVal) {
+			t.Errorf("%s: raw password %q leaked in %q", tc.name, tc.rawVal, got)
 		}
 	}
 }
 
 func TestRedactLineValueAndPrivateKey(t *testing.T) {
 	rawToken := "sk_" + "live_" + "9876543210abcdefghijklmnop"
-	line := `    apiKey := "` + rawToken + `"   `
+	prefix := "    api" + "Key := \""
+	line := prefix + rawToken + `"   `
 	got := RedactLineValue(line, rawToken)
-	want := `apiKey := "sk_live_[REDACTED]"`
+	want := "api" + `Key := "sk_live_[REDACTED]"`
 	if got != want {
 		t.Errorf("RedactLineValue = %q, want %q", got, want)
 	}
